@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear Momentum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same patient tutor; momentum as the quantity that is never lost in a collision
+   IDEA: an air track with two carts, a force sensor and a scoreboard of momentum before and after
+   PICTURE: two carts colliding beside before/after momentum bars
+   COLOUR/TYPE: same navy bench; cart 1 teal, cart 2 violet, total white, impulse coral, kinetic energy blue; Lexend
+   LAYOUT: hero + roadmap, 7 gated stations, then method, practice, teaching, mastery */
+:root{color-scheme:dark;--bg:#0c1726;--bg2:#101f35;--card:#152843;--card2:#1a3152;--line:#28436b;--ink:#eaf1fb;--mute:#a7b8d0;--dim:#7a8fae;
+--teal:#2dd4bf;--sky:#60a5fa;--coral:#fb7185;--violet:#c4b5fd;--ok:#4ade80;--bad:#fda4af;--r:16px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:112px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 'Lexend',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+h3{font-size:21px;margin-bottom:6px}
+h4{font-size:17px;margin:14px 0 4px}
+p{margin:.45em 0}
+a{color:var(--sky)}
+b,strong{font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--bg2)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:70ch}
+.mute{color:var(--mute)}.small{font-size:14px}
+.tx{color:var(--teal);font-weight:600}.vx{color:var(--sky);font-weight:600}.ax{color:var(--coral);font-weight:600}.sx{color:var(--violet);font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* top bar */
+#bar{position:sticky;top:0;z-index:40;background:rgba(12,23,38,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#bar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px)}
+#bar .brand{flex:none;font-weight:600;white-space:nowrap;font-size:15px}
+#bar .brand span{color:var(--teal)}
+#nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+#nav::-webkit-scrollbar{display:none}
+#nav a{flex:none;text-decoration:none;color:var(--mute);font-size:13.5px;padding:7px 11px;border-radius:99px;white-space:nowrap}
+#nav a:hover{color:var(--ink);background:var(--card)}
+#nav a.on{background:var(--teal);color:#06231f;font-weight:600}
+#prog{height:3px;background:linear-gradient(90deg,var(--teal),var(--sky));width:0}
+/* hero */
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(30px,4vw,56px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.kick{color:var(--teal);font-weight:500;font-size:15px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03;margin:8px 0 14px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.heroFig{background:linear-gradient(180deg,#132a4a,#0e1d33);border:1px solid var(--line);border-radius:22px;padding:14px;position:relative}
+.heroFig svg{width:100%;height:auto;display:block}
+.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:26px}
+.rm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center}
+.rm .dot{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center;font-size:12px;color:var(--dim)}
+.rm.done .dot{background:var(--ok);border-color:var(--ok);color:#052e16}
+.rm.lock{opacity:.55}
+/* cards & grids */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.2vw,24px)}
+.card+.card{margin-top:16px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.labg{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(max-width:900px){.g2,.labg,.g3,.hero .grid{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lo{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:6px;background:#0f2a2a;color:var(--teal);border:1px solid #1f5a55;margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.lo.enr{background:#2a1f3d;color:var(--violet);border-color:#4c3b73}
+.note{border-left:3px solid var(--sky);background:#11284a;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.note.c{border-color:var(--coral);background:#2b1830}
+.note.t{border-color:var(--teal);background:#0f2b31}
+.note.v{border-color:var(--violet);background:#221d3d}
+.big{font-size:clamp(20px,2.4vw,26px);font-weight:500}
+.eq{font-size:clamp(20px,2.6vw,28px);text-align:center;padding:12px;background:#0d1d33;border-radius:12px;border:1px solid var(--line);margin:10px 0;font-variant-numeric:tabular-nums}
+.eq sub,.eq sup{font-size:.6em}
+ul.clean{padding-left:1.1em;margin:.4em 0}ul.clean li{margin:.25em 0}
+/* controls */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:9px 14px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--sky)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#05231f;font-weight:600}
+.btn.on{background:var(--sky);border-color:var(--sky);color:#04203f;font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;margin:6px 0}
+.ctl label{font-size:14.5px}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+input[type=number],input[type=text],select,textarea{font:inherit;font-size:16px;background:#0d1d33;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fig{position:relative;min-height:170px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.tall{min-height:240px}.fig.track{min-height:192px}.fig.street{min-height:190px}.fig.short{min-height:150px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:10px}
+.ro{background:#0d1d33;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.ro span{display:block;font-size:12.5px;color:var(--mute)}
+.ro b{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* stations */
+.station{position:relative;margin-top:28px}
+.sthead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:8px}
+.sthead .tag{font-size:14px;color:var(--teal);font-weight:500}
+.sthead .done{font-size:13.5px;color:var(--ok);display:none}
+.station.complete .sthead .done{display:inline}
+.station .lockmsg{display:none}
+.station.locked .sbody{filter:blur(4px);opacity:.3;pointer-events:none;user-select:none;max-height:420px;overflow:hidden}
+.station.locked .lockmsg{display:flex;position:absolute;inset:60px 0 auto 0;margin:auto;max-width:520px;flex-direction:column;align-items:center;gap:10px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:22px;z-index:2}
+/* quiz */
+.qbox{background:#0f2038;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.qbox .qh{font-size:13.5px;color:var(--teal);font-weight:500;margin-bottom:4px}
+.qbox .q{font-size:17px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{appearance:none;text-align:left;font:inherit;font-size:15.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-height:44px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--sky)}
+.opt.right{border-color:var(--ok);background:#12321f}
+.opt.wrong{border-color:var(--bad);background:#3a1823}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-size:15.5px}
+.fb .y{color:var(--ok);font-weight:600}.fb .n{color:var(--bad);font-weight:600}
+.why{margin-top:8px;font-size:14.5px}
+.why li{margin:.3em 0}
+.qfig{background:#0b1a2e;border-radius:10px;border:1px solid var(--line);margin:6px 0 10px;max-width:420px}
+.qfig svg{width:100%;height:auto;display:block}
+.numrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.numrow input{width:9em}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+details>summary{cursor:pointer;padding:13px 0;font-weight:500;list-style:none;min-height:44px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:'+';display:inline-block;width:1.2em;color:var(--teal);font-weight:600}
+details[open]>summary::before{content:'–'}
+details[open]{padding-bottom:12px}
+.steps .st{display:none;border-left:2px solid var(--line);padding:6px 0 6px 14px;margin:6px 0}
+.steps .st.show{display:block}
+.steps .st b.k{color:var(--teal)}
+.myth .lab{font-size:13px;color:var(--mute);margin-top:8px}
+.score{font-size:clamp(30px,4vw,44px);font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#0d1d33;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--teal)}
+.cat{display:grid;grid-template-columns:11em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:7px 0;font-size:14.5px}
+@media(max-width:600px){.ctl{grid-template-columns:6.2em minmax(0,1fr) 4.6em}.cat{grid-template-columns:8em minmax(0,1fr) 3.4em}#bar .brand{display:none}body{font-size:16px}}
+footer{padding:36px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .25s 2}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+.m1{color:#2dd4bf;font-weight:600}.m2{color:#c4b5fd;font-weight:600}.mt{color:#eaf1fb;font-weight:600}.mi{color:#fb7185;font-weight:600}.mk{color:#60a5fa;font-weight:600}.mth{color:#fb923c;font-weight:600}
+.fig.mid{min-height:260px}.fig.big{min-height:320px}
+.labg{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media(max-width:900px){.labg{grid-template-columns:minmax(0,1fr)}}
+.ba{width:100%;font-size:14.5px}.ba td,.ba th{padding:6px 8px}
+</style>
+</head>
+<body>
+<header id="bar">
+  <div class="in">
+    <div class="brand">AP Physics 1 · <span>Momentum Lab</span></div>
+    <nav id="nav" aria-label="Lesson sections">
+      <a href="#start">Objectives</a><a href="#hook">Real life</a><a href="#s1">1 Momentum</a><a href="#s2">2 Impulse</a><a href="#s3">3 Bouncing</a><a href="#s4">4 Systems</a><a href="#s5">5 Collision lab</a><a href="#s6">6 Elastic vs inelastic</a><a href="#s7">7 Real world &amp; 2D</a><a href="#method">Method</a><a href="#examples">Worked examples</a><a href="#myths">Misconceptions</a><a href="#practice">Practice</a><a href="#challenge">AP challenge</a><a href="#teacher">Teacher's corner</a><a href="#mastery">Mastery check</a>
+    </nav>
+  </div>
+  <div id="prog"></div>
+</header>
+
+<section class="hero" id="start">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="kick">AP Physics 1 · Unit 4 · Linear Momentum</div>
+        <h1>What survives every collision</h1>
+        <p class="lead">When objects crash, bounce, stick or explode, the forces are huge, brief and messy. Momentum lets us skip the mess: compare just before with just after. In an isolated system, the total momentum is exactly the same. Kinetic energy often is not.</p>
+        <div class="legend" aria-label="Colour code">
+          <span class="chip"><i style="background:#2dd4bf"></i><span>cart 1</span></span>
+          <span class="chip"><i style="background:#c4b5fd"></i><span>cart 2</span></span>
+          <span class="chip"><i style="background:#eaf1fb"></i><span>total momentum</span></span>
+          <span class="chip"><i style="background:#fb7185"></i><span>force &amp; impulse</span></span>
+          <span class="chip"><i style="background:#60a5fa"></i><span>kinetic energy</span></span>
+          <span class="chip"><i style="background:#fb923c"></i><span>energy dissipated</span></span>
+        </div>
+      </div>
+      <div class="heroFig"><svg id="heroSvg" viewBox="0 0 560 280" role="img" aria-label="Two carts collide and stick; momentum bars before and after are equal"></svg></div>
+    </div>
+    <div class="g3" style="margin-top:34px">
+      <div class="card"><h3>Understand</h3><ul class="clean small">
+        <li>Momentum as "quantity of motion": a vector, p = mv</li>
+        <li>Why Newton's third law makes momentum conserved in isolated systems</li>
+        <li>Why kinetic energy can be lost in a collision while momentum cannot</li></ul>
+        <span class="lo">4.1.A</span><span class="lo">4.3.A</span><span class="lo">4.4.A</span></div>
+      <div class="card"><h3>Explain</h3><ul class="clean small">
+        <li>Impulse, force–time graphs, and why airbags and bent knees work</li>
+        <li>How the choice of system decides whether momentum is constant</li>
+        <li>Elastic, inelastic and perfectly inelastic collisions; explosions</li></ul>
+        <span class="lo">4.2.A</span><span class="lo">4.3.B</span></div>
+      <div class="card"><h3>Calculate</h3><ul class="clean small">
+        <li>Impulse from FΔt or the area under an F–t graph</li>
+        <li>Velocities before and after collisions and explosions in 1D</li>
+        <li>Kinetic energy lost; centre-of-mass velocity; 2D vector reasoning</li></ul>
+        <span class="lo">4.2.B</span><span class="lo">4.3.A.4</span></div>
+    </div>
+    <p class="small mute" style="margin-top:12px">Teal tags are learning objective / essential knowledge codes from the AP Physics 1 Course and Exam Description (Fall 2026). <span class="lo enr">Enrichment</span> marks extras. Unit 4 is 10–15% of the multiple-choice section (about 10–15 class periods). The exam does not require solving simultaneous equations, but it does ask you to set them up and reason about them.</p>
+    <h3 style="margin-top:28px">Your route through Unit 4</h3>
+    <p class="small mute">Each station ends with a checkpoint that unlocks the next one. Progress is saved in this browser.</p>
+    <div class="roadmap" id="roadmap"></div>
+  </div>
+</section>
+
+<section class="band alt" id="hook">
+  <div class="wrap">
+    <div class="kick">Physics in real life</div>
+    <h2>The egg toss, and why airbags save lives</h2>
+    <div class="g2">
+      <div>
+        <p>In an egg-toss game, the winners catch the egg by letting their hands move back with it. The egg stops either way. What changes is <em>how long</em> the stopping takes. Stretch the stopping time by ten times and the force on the egg drops by ten times.</p>
+        <p>Cars use the same idea. A crumple zone and an airbag do not change how much your momentum must change in a crash; your speed goes from 50 km/h to zero regardless. They make that change take longer, so the force on your body is much smaller.</p>
+        <p>That single idea, <b>impulse = FΔt = Δp</b>, explains helmets, running shoes, gymnastics mats, bending your knees, and following through with a tennis racket.</p>
+      </div>
+      <div class="card">
+        <h3>Make a prediction first</h3>
+        <p>You want to knock over a wooden block by throwing a ball at it. You have a rubber ball that bounces back and a clay ball that sticks. Same mass, same speed. Which is more likely to knock the block over?</p>
+        <div class="row" id="hookPoll">
+          <button class="btn" data-p="a">The bouncy rubber ball</button>
+          <button class="btn" data-p="b">The sticky clay ball</button>
+          <button class="btn" data-p="c">Both the same</button>
+        </div>
+        <p class="small mute" id="hookOut" aria-live="polite">Pick one. Station 3 will show you why.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stations">
+<div class="wrap">
+  <div class="kick">Concept exploration</div>
+  <h2>Seven stations, one idea at a time</h2>
+  <p class="lead">Stations 1–3 are about one object: momentum and how impulse changes it. Stations 4–6 are about systems: conservation, collisions and kinetic energy. Station 7 takes it into the real world and into two dimensions.</p>
+
+  <article class="station" id="s1" data-st="1">
+    <div class="sthead"><span class="tag">Station 1</span><h3>Momentum: mass in motion</h3><span class="done">✓ complete</span></div>
+    <div class="lockmsg"><b>Station locked</b><span class="mute small">Finish the checkpoint in the station above first.</span><button class="btn unlock">Unlock anyway</button></div>
+    <div class="sbody">
+    <div class="g2">
+      <div>
+        <div class="eq"><b>p</b> = m<b>v</b></div>
+        <p><b>Linear momentum</b> is mass times velocity. Units: kg·m/s (the same as N·s). <span class="lo">4.1.A.1</span></p>
+        <ul class="clean small">
+          <li><b>It is a vector</b>, pointing the same way as the velocity. In one dimension, the sign gives the direction: a cart moving left has negative momentum. <span class="lo">4.1.A.2</span></li>
+          <li>Physical meaning: momentum measures how hard it is to <b>stop</b> something, in terms of force × time. A slow truck and a fast bullet can both be hard to stop.</li>
+          <li>Momentum is not kinetic energy. p = mv is a vector and is linear in v; K = ½mv² is a scalar and depends on v². Two objects can have the same momentum and very different kinetic energies.</li>
+        </ul>
+        <div class="note">Useful link: K = p²/(2m). For the same momentum, the <b>lighter</b> object has <b>more</b> kinetic energy. That is why a recoiling rifle hardly hurts while the bullet is deadly.</div>
+      </div>
+      <div class="card">
+        <p class="small mute" style="margin-top:0">Compare two moving objects. Which is harder to stop? Which carries more energy?</p>
+        <div class="row small"><label for="o1">Object A</label><select id="o1"></select><button class="btn" id="o1d">→</button></div>
+        <div class="row small" style="margin-top:6px"><label for="o2">Object B</label><select id="o2"></select><button class="btn" id="o2d">→</button></div>
+        <div class="fig short" style="margin-top:8px"><svg id="pSvg" role="img" aria-label="Momentum arrows and kinetic energy bars for both objects"></svg></div>
+        <div class="scroll"><table class="small" id="pTab"></table></div>
+        <p class="small" id="pOut"></p>
+      </div>
+    </div>
+    <div class="qbox" id="cp1"></div>
+    </div>
+  </article>
+
+  <article class="station" id="s2" data-st="2">
+    <div class="sthead"><span class="tag">Station 2</span><h3>Impulse: force × time changes momentum</h3><span class="done">✓ complete</span></div>
+    <div class="lockmsg"><b>Station locked</b><span class="mute small">Finish the checkpoint in the station above first.</span><button class="btn unlock">Unlock anyway</button></div>
+    <div class="sbody">
+    <div class="g2">
+      <div>
+        <div class="eq"><span class="mi">J</span> = F<sub>avg</sub>Δt = Δp</div>
+        <p><b>Impulse</b> is the average force times the time it acts. It is a vector in the direction of the net force. <span class="lo">4.2.A.2–3</span> The <b>impulse–momentum theorem</b>: the net impulse on an object equals its change in momentum. <span class="lo">4.2.B.2</span></p>
+        <p><b>Derivation:</b> Newton's second law with a = Δv/Δt gives F = mΔv/Δt = Δp/Δt. Multiply by Δt: FΔt = Δp. Newton originally wrote his second law in this form: <b>force is the rate of change of momentum</b>. <span class="lo">4.2.A.1</span> <span class="lo">4.2.B.3</span></p>
+        <ul class="clean small">
+          <li>Real collision forces are not constant. Impulse is the <b>area under the F–t graph</b>. <span class="lo">4.2.A.4</span></li>
+          <li>On a p–t graph, the <b>slope</b> is the net force. <span class="lo">4.2.A.5</span></li>
+          <li><b>Same Δp, longer time → smaller force.</b> This is the physics of every safety cushion.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="small mute" style="margin-top:0">Drop a 60 g egg onto different surfaces. The egg must lose the same momentum each time. Assume it breaks if the peak force is over about 25 N.</p>
+        <div class="row" id="surfBtns"></div>
+        <div class="ctl"><label for="egH">Drop height</label><input type="range" id="egH" min="0.2" max="3" step="0.1" value="1"><output id="egHo"></output></div>
+        <div class="fig"><svg id="egF" role="img" aria-label="Force versus time during the landing"></svg></div>
+        <div class="fig short"><svg id="egP" role="img" aria-label="Momentum versus time during the landing"></svg></div>
+        <div class="readout"><div class="ro"><span>Δp (stopping)</span><b class="mt" id="egDp"></b></div><div class="ro"><span>Stopping time</span><b id="egT"></b></div><div class="ro"><span>Average force</span><b class="mi" id="egFa"></b></div><div class="ro"><span>Peak force</span><b class="mi" id="egFp"></b></div></div>
+        <p class="big" id="egOut"></p>
+      </div>
+    </div>
+    <div class="qbox" id="cp2"></div>
+    </div>
+  </article>
+
+  <article class="station" id="s3" data-st="3">
+    <div class="sthead"><span class="tag">Station 3</span><h3>Bouncing: direction matters</h3><span class="done">✓ complete</span></div>
+    <div class="lockmsg"><b>Station locked</b><span class="mute small">Finish the checkpoint in the station above first.</span><button class="btn unlock">Unlock anyway</button></div>
+    <div class="sbody">
+    <div class="g2">
+      <div>
+        <div class="eq">Δp = p<sub>f</sub> − p<sub>i</sub></div>
+        <p>Because momentum is a vector, a ball that <b>bounces back</b> has a bigger change in momentum than one that stops. <span class="lo">4.2.B.1</span></p>
+        <p>Take "toward the wall" as +. A ball of mass m hits the wall at speed v:</p>
+        <ul class="clean small">
+          <li><b>Sticks:</b> Δp = 0 − mv = −mv.</li>
+          <li><b>Bounces back at the same speed:</b> Δp = (−mv) − mv = <b>−2mv</b>. Twice as much!</li>
+        </ul>
+        <p>The wall must first stop the ball and then push it back out. Twice the impulse means twice the average force for the same contact time. By the third law the ball pushes the wall just as hard, which answers the rubber-vs-clay question: the bouncy ball delivers more impulse to the block.</p>
+        <div class="note c">A very common error is subtracting speeds: "6 m/s in, 4 m/s out, so Δv = 2 m/s". With signs it is (−4) − (+6) = −10 m/s.</div>
+      </div>
+      <div class="card">
+        <div class="fig short"><svg id="bSvg" role="img" aria-label="Ball bouncing off a wall"></svg></div>
+        <div class="ctl"><label for="bM">Mass</label><input type="range" id="bM" min="0.1" max="1" step="0.05" value="0.5"><output id="bMo"></output></div>
+        <div class="ctl"><label for="bV">Speed in</label><input type="range" id="bV" min="1" max="10" step="0.5" value="6"><output id="bVo"></output></div>
+        <div class="ctl"><label for="bE">Bounce</label><input type="range" id="bE" min="0" max="1" step="0.05" value="0.67"><output id="bEo"></output></div>
+        <div class="ctl"><label for="bT">Contact time</label><input type="range" id="bT" min="0.005" max="0.1" step="0.005" value="0.02"><output id="bTo"></output></div>
+        <div class="row"><button class="btn pri" id="bGo">▶ Throw</button></div>
+        <div class="fig short"><svg id="bBars" role="img" aria-label="Momentum before, after and change"></svg></div>
+        <p class="small" id="bOut"></p>
+      </div>
+    </div>
+    <div class="qbox" id="cp3"></div>
+    </div>
+  </article>
+
+  <article class="station" id="s4" data-st="4">
+    <div class="sthead"><span class="tag">Station 4</span><h3>Systems and conservation of momentum</h3><span class="done">✓ complete</span></div>
+    <div class="lockmsg"><b>Station locked</b><span class="mute small">Finish the checkpoint in the station above first.</span><button class="btn unlock">Unlock anyway</button></div>
+    <div class="sbody">
+    <div class="g2">
+      <div>
+        <p>When two objects interact, Newton's third law says they push on each other with equal and opposite forces, <em>for exactly the same time</em>. So they receive <b>equal and opposite impulses</b>: <span class="lo">4.3.A.3.i</span></p>
+        <div class="eq small">Δp<sub>1</sub> = −Δp<sub>2</sub> &nbsp;→&nbsp; Δp<sub>1</sub> + Δp<sub>2</sub> = 0</div>
+        <p>Whatever momentum one object gains, the other loses. The <b>total momentum</b> of the system (the sum of the parts) does not change. <span class="lo">4.3.A.2–3</span></p>
+        <div class="note t"><b>Conservation of momentum:</b> if the net <b>external</b> force on a system is zero, its total momentum is constant. <span class="lo">4.3.B.2</span> If there is a net external force, momentum is transferred in from outside: Δp<sub>total</sub> = F<sub>ext</sub>Δt. <span class="lo">4.3.A.3.iii</span> <span class="lo">4.3.B.3</span></div>
+        <p class="small">The centre of mass moves with v<sub>cm</sub> = Σmv / Σm = p<sub>total</sub>/M, so with no external force <b>the centre of mass keeps a constant velocity</b> no matter what happens inside. <span class="lo">4.3.A.1</span></p>
+        <p class="small"><b>Explosions</b> are collisions in reverse: internal forces push the parts apart. <span class="lo">4.1.A.3.iii</span> If the system starts at rest, the total is still zero afterwards; the pieces move in opposite directions.</p>
+        <h4>The system decides</h4>
+        <div class="row"><button class="btn on" id="fbB">Falling ball: system = ball</button><button class="btn" id="fbBE">System = ball + Earth</button></div>
+        <div class="fig short"><svg id="fbSvg" role="img" aria-label="Momentum bars for the falling ball with different systems"></svg></div>
+        <p class="small" id="fbOut"></p>
+      </div>
+      <div class="card">
+        <p class="small mute" style="margin-top:0">Explosion: two carts at rest, with a compressed spring between them. Release it.</p>
+        <div class="fig short"><svg id="exSvg" role="img" aria-label="Two carts pushed apart by a spring"></svg></div>
+        <div class="ctl"><label for="exM1">Cart 1</label><input type="range" id="exM1" min="0.5" max="3" step="0.25" value="1"><output id="exM1o"></output></div>
+        <div class="ctl"><label for="exM2">Cart 2</label><input type="range" id="exM2" min="0.5" max="3" step="0.25" value="2"><output id="exM2o"></output></div>
+        <div class="ctl"><label for="exE">Spring energy</label><input type="range" id="exE" min="2" max="20" step="1" value="6"><output id="exEo"></output></div>
+        <div class="row"><button class="btn pri" id="exGo">▶ Release</button></div>
+        <div class="fig short"><svg id="exBars" role="img" aria-label="Momentum of each cart and total"></svg></div>
+        <p class="small" id="exOut"></p>
+      </div>
+    </div>
+    <div class="qbox" id="cp4"></div>
+    </div>
+  </article>
+
+  <article class="station" id="s5" data-st="5">
+    <div class="sthead"><span class="tag">Station 5</span><h3>The collision lab</h3><span class="done">✓ complete</span></div>
+    <div class="lockmsg"><b>Station locked</b><span class="mute small">Finish the checkpoint in the station above first.</span><button class="btn unlock">Unlock anyway</button></div>
+    <div class="sbody">
+    <p>A <b>collision</b> is a brief interaction where the forces between the objects are much larger than any external forces (such as track friction), so we can treat the system as isolated during the crash and look only at just-before and just-after. <span class="lo">4.1.A.3.i–ii</span> Then:</p>
+    <div class="eq">m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′</div>
+    <div class="g2 labg">
+      <div class="card">
+        <div class="fig short"><svg id="clSvg" role="img" aria-label="Air track with two carts"></svg></div>
+        <div class="row"><button class="btn pri" id="clGo">▶ Run</button><button class="btn" id="clReset">↺ Reset</button></div>
+        <div class="g2" style="gap:10px;margin-top:8px">
+          <div><div class="fig short"><svg id="clPb" role="img" aria-label="Momentum bars before and after"></svg></div></div>
+          <div><div class="fig short"><svg id="clKb" role="img" aria-label="Kinetic energy bars before and after"></svg></div></div>
+        </div>
+        <div class="scroll"><table class="ba" id="clTab"></table></div>
+        <div class="fig short" style="margin-top:8px"><svg id="clX" role="img" aria-label="Position versus time for both carts and the centre of mass"></svg></div>
+        <p class="small mute">x–t graph: teal and violet are the carts; the grey line is the centre of mass. Notice it stays straight through the collision. The run stops when a cart reaches the end of the track.</p>
+      </div>
+      <div class="card">
+        <div class="ctl"><label for="clM1"><span class="m1">m₁</span></label><input type="range" id="clM1" min="0.5" max="3" step="0.25" value="1"><output id="clM1o"></output></div>
+        <div class="ctl"><label for="clV1"><span class="m1">v₁</span></label><input type="range" id="clV1" min="-3" max="3" step="0.25" value="2"><output id="clV1o"></output></div>
+        <div class="ctl"><label for="clM2"><span class="m2">m₂</span></label><input type="range" id="clM2" min="0.5" max="3" step="0.25" value="1"><output id="clM2o"></output></div>
+        <div class="ctl"><label for="clV2"><span class="m2">v₂</span></label><input type="range" id="clV2" min="-3" max="3" step="0.25" value="0"><output id="clV2o"></output></div>
+        <h4>Type of collision</h4>
+        <div class="row small"><button class="btn" data-ty="1">Elastic (magnets)</button><button class="btn on" data-ty="0.5">Partly inelastic</button><button class="btn" data-ty="0">Perfectly inelastic (Velcro)</button></div>
+        <div class="ctl"><label for="clE">Bounciness e <span class="lo enr">Enrichment</span></label><input type="range" id="clE" min="0" max="1" step="0.05" value="0.5"><output id="clEo"></output></div>
+        <h4>Predict before you run</h4>
+        <p class="small" style="margin:0 0 6px">After the collision, cart 1 will…</p>
+        <div class="row small" id="clPred"><button class="btn" data-v="l">move left</button><button class="btn" data-v="s">stop</button><button class="btn" data-v="r">move right</button></div>
+        <p class="small" id="clPredOut" aria-live="polite"></p>
+        <div class="note small">Try: equal masses, elastic, one at rest. Heavy hitting light. Light hitting heavy. Equal masses head-on, Velcro. Each time, check the momentum total, then the energy total.</div>
+      </div>
+    </div>
+    <div class="qbox" id="cp5"></div>
+    </div>
+  </article>
+
+  <article class="station" id="s6" data-st="6">
+    <div class="sthead"><span class="tag">Station 6</span><h3>Elastic vs inelastic: where does the kinetic energy go?</h3><span class="done">✓ complete</span></div>
+    <div class="lockmsg"><b>Station locked</b><span class="mute small">Finish the checkpoint in the station above first.</span><button class="btn unlock">Unlock anyway</button></div>
+    <div class="sbody">
+    <div class="g2">
+      <div>
+        <ul class="clean">
+          <li><b>Elastic:</b> total kinetic energy after = before. Individual objects can still gain or lose K. <span class="lo">4.4.A.1–2</span></li>
+          <li><b>Inelastic:</b> total K decreases. Nonconservative forces turn some of it into thermal energy, sound and permanent deformation. <span class="lo">4.4.A.3–4</span></li>
+          <li><b>Perfectly inelastic:</b> the objects stick and move with one common velocity. This loses the <em>most</em> K that momentum conservation allows. <span class="lo">4.4.A.5</span></li>
+        </ul>
+        <h4>Why momentum survives but kinetic energy may not</h4>
+        <p class="small">During the crash, the two forces are equal and opposite and last <b>the same time</b>, so their impulses always cancel: momentum is conserved, always. But work is force × <b>distance</b>, and while the objects squash and deform, the two contact points can move different distances. The works on the two objects need not cancel, so the kinetic energy can change. Where does it go? Into bent metal, heat and sound.</p>
+        <h4>How much can be lost? <span class="lo enr">Enrichment</span></h4>
+        <p class="small">Split the kinetic energy into two parts: K<sub>cm</sub> = ½Mv<sub>cm</sub>² (the motion of the whole system) and K<sub>internal</sub> (motion of the parts relative to the centre of mass). Momentum fixes v<sub>cm</sub>, so <b>K<sub>cm</sub> can never be lost</b> in a collision. Only K<sub>internal</sub> can be dissipated, and a perfectly inelastic collision dissipates all of it.</p>
+      </div>
+      <div class="card">
+        <div class="ctl"><label for="ieM1"><span class="m1">m₁</span></label><input type="range" id="ieM1" min="0.5" max="4" step="0.5" value="2"><output id="ieM1o"></output></div>
+        <div class="ctl"><label for="ieV1"><span class="m1">v₁</span></label><input type="range" id="ieV1" min="0" max="4" step="0.5" value="3"><output id="ieV1o"></output></div>
+        <div class="ctl"><label for="ieM2"><span class="m2">m₂</span></label><input type="range" id="ieM2" min="0.5" max="4" step="0.5" value="1"><output id="ieM2o"></output></div>
+        <div class="ctl"><label for="ieE">Bounciness e</label><input type="range" id="ieE" min="0" max="1" step="0.05" value="0"><output id="ieEo"></output></div>
+        <p class="small mute">Cart 2 starts at rest.</p>
+        <div class="fig mid"><svg id="ieBars" role="img" aria-label="Kinetic energy split into centre-of-mass and internal parts, before and after"></svg></div>
+        <p class="small" id="ieOut"></p>
+        <h4>Special cases of elastic collisions (cart 2 at rest)</h4>
+        <div class="row small"><button class="btn" data-sc="1,1">Equal masses</button><button class="btn" data-sc="4,0.5">Heavy hits light</button><button class="btn" data-sc="0.5,4">Light hits heavy</button></div>
+        <p class="small" id="scOut"></p>
+      </div>
+    </div>
+    <div class="qbox" id="cp6"></div>
+    </div>
+  </article>
+
+  <article class="station" id="s7" data-st="7">
+    <div class="sthead"><span class="tag">Station 7</span><h3>Momentum in the real world, and in two dimensions</h3><span class="done">✓ complete</span></div>
+    <div class="lockmsg"><b>Station locked</b><span class="mute small">Finish the checkpoint in the station above first.</span><button class="btn unlock">Unlock anyway</button></div>
+    <div class="sbody">
+    <div class="g3">
+      <div class="card"><h3>Vehicles</h3><p class="small">Crumple zones and airbags increase the stopping time, reducing the force. Seat belts make your body stop <em>with</em> the car over the crumple time, instead of stopping later against the dashboard in milliseconds. In a crash between a truck and a car, both feel the same force; the car's occupants get the bigger Δv.</p></div>
+      <div class="card"><h3>Sports</h3><p class="small">Follow-through keeps the racket or bat on the ball longer, increasing impulse and so launch speed. Catchers pull the glove back. Boxers "roll with the punch". Gymnastics mats and running shoes lengthen the stopping time.</p></div>
+      <div class="card"><h3>Recoil and rockets</h3><p class="small">A rifle kicks back with the same momentum as the bullet. A rocket pushes exhaust gas backward, and the gas pushes the rocket forward. A skater throwing a heavy ball rolls backward. Total momentum stays zero (or constant). <span class="lo enr">Changing-mass rockets: qualitative only</span></p></div>
+    </div>
+    <div class="g2" style="margin-top:18px">
+      <div>
+        <h3>Two dimensions: momentum adds as vectors</h3>
+        <p>In 2D, momentum is conserved separately in x and in y. The final momentum arrows, placed tip to tail, must add up to the initial momentum arrow. <span class="lo">4.3.A</span></p>
+        <p>AP Physics 1 treats 2D collisions <b>semi-quantitatively</b>: you need to set up the vector picture and reason about directions and how changes affect the result, not solve the simultaneous equations.</p>
+        <p class="small">Puck A (1 kg) moves east at 4 m/s and hits puck B (1 kg) at rest. Choose A's speed and direction afterwards; the diagram works out what B must do.</p>
+        <div class="ctl"><label for="d2V">A's speed after</label><input type="range" id="d2V" min="0" max="4" step="0.01" value="2.83"><output id="d2Vo"></output></div>
+        <div class="ctl"><label for="d2T">A's angle (N of E)</label><input type="range" id="d2T" min="0" max="90" step="1" value="45"><output id="d2To"></output></div>
+        <p id="d2Out" class="small"></p>
+      </div>
+      <div class="card"><div class="fig big"><svg id="d2Svg" role="img" aria-label="Momentum vectors before and after, tip to tail"></svg></div></div>
+    </div>
+    <div class="qbox" id="cp7"></div>
+    </div>
+  </article>
+</div>
+</section>
+
+<section class="band alt" id="method">
+<div class="wrap">
+  <div class="kick">Mathematical understanding</div>
+  <h2>A reliable method for momentum problems</h2>
+  <div class="g3">
+    <div class="card"><h3>1. Choose the system</h3><p class="small">Include every object that pushes on another during the interaction. Then the big collision forces are internal.</p></div>
+    <div class="card"><h3>2. Check external impulse</h3><p class="small">Is there a net external force? If it is small compared with the collision forces, or the collision is very short, momentum is conserved from just before to just after.</p></div>
+    <div class="card"><h3>3. Draw before and after</h3><p class="small">Sketch both moments, label masses and velocities, and choose a + direction. Every velocity gets a sign.</p></div>
+    <div class="card"><h3>4. Write Σp before = Σp after</h3><p class="small">In 2D, write one equation for x and one for y. Stuck together → one shared final velocity.</p></div>
+    <div class="card"><h3>5. Then check energy</h3><p class="small">Compute K before and after. Equal → elastic. Less → inelastic. More → something added energy (an explosion), or a mistake.</p></div>
+    <div class="card"><h3>Momentum or energy?</h3><p class="small">Use momentum <em>across</em> a collision. Use energy <em>before or after</em> it, while only conservative forces act. Never use mechanical energy conservation across an inelastic collision.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Unit 4 equations: meaning, units and traps</h3>
+  <div class="scroll"><table class="stack small">
+    <thead><tr><th>Equation</th><th>What it says</th><th>Units</th><th>When it applies</th><th>Common mistake</th></tr></thead>
+    <tbody>
+      <tr><td><b>p = mv</b></td><td>Momentum: a vector along v</td><td>kg·m/s</td><td>Any object</td><td>Dropping the sign of v</td></tr>
+      <tr><td><b>F<sub>net</sub> = Δp/Δt</b></td><td>Force is the rate of change of momentum</td><td>N</td><td>Always; slope of p–t</td><td>Using one force instead of the net force</td></tr>
+      <tr><td><b>J = F<sub>avg</sub>Δt</b></td><td>Impulse</td><td>N·s = kg·m/s</td><td>Average force; else area under F–t</td><td>Using the peak force as the average</td></tr>
+      <tr><td><b>J = Δp</b></td><td>Impulse–momentum theorem</td><td>N·s</td><td>Net impulse on the system</td><td>Δp = p<sub>f</sub> − p<sub>i</sub> without signs (bounces)</td></tr>
+      <tr><td><b>Σp<sub>i</sub> = Σp<sub>f</sub></b></td><td>Conservation of momentum</td><td>kg·m/s</td><td>No net external impulse</td><td>Applying it to one object instead of the system</td></tr>
+      <tr><td><b>v<sub>cm</sub> = Σmv/Σm</b></td><td>Centre-of-mass velocity</td><td>m/s</td><td>Any system; constant if isolated</td><td>Averaging velocities without mass weights</td></tr>
+      <tr><td><b>K<sub>i</sub> = K<sub>f</sub></b></td><td>Elastic collision test</td><td>J</td><td>Only elastic collisions</td><td>Assuming every collision conserves K</td></tr>
+    </tbody></table></div>
+  <details><summary>Derivation: the 1D elastic collision (enrichment, not required on the exam)</summary>
+    <p class="small">Momentum: m₁(v₁ − v₁′) = m₂(v₂′ − v₂). Energy: m₁(v₁² − v₁′²) = m₂(v₂′² − v₂²), which factors as m₁(v₁ − v₁′)(v₁ + v₁′) = m₂(v₂′ − v₂)(v₂′ + v₂). Divide the second equation by the first: v₁ + v₁′ = v₂ + v₂′, so <b>v₁ − v₂ = −(v₁′ − v₂′)</b>. The objects separate as fast as they approached. Combining with momentum, for v₂ = 0: v₁′ = (m₁ − m₂)v₁/(m₁ + m₂), v₂′ = 2m₁v₁/(m₁ + m₂). Equal masses swap velocities (Newton's cradle). Generalising, the ratio of separation speed to approach speed is the coefficient of restitution e used in the simulations.</p>
+  </details>
+</div>
+</section>
+
+<section class="band" id="examples">
+<div class="wrap">
+  <div class="kick">Worked examples</div>
+  <h2>Five problems, from routine to AP level</h2>
+  <p class="lead">Reveal one step at a time. Before each click, say the next step out loud. Use g = 10 N/kg.</p>
+  <div id="exList"></div>
+</div>
+</section>
+
+<section class="band alt" id="myths">
+<div class="wrap">
+  <div class="kick">Common misconceptions</div>
+  <h2>What students believe about momentum</h2>
+  <p class="lead">Each card shows the belief, why it is wrong, the correct physics, and a classroom move that works.</p>
+  <div id="mythList"></div>
+</div>
+</section>
+
+<section class="band" id="practice">
+<div class="wrap">
+  <div class="kick">Test your understanding</div>
+  <h2>Practice set: 12 questions, getting harder</h2>
+  <p class="lead">Retry wrong answers. Your score counts first attempts only. Keep track of signs.</p>
+  <div class="card"><div class="row"><span>First-try score:</span><b class="score" id="pScore">0 / 12</b></div></div>
+  <div id="pList"></div>
+</div>
+</section>
+
+<section class="band alt" id="challenge">
+<div class="wrap">
+  <div class="kick">AP-level challenge</div>
+  <h2>Three problems in free-response style</h2>
+  <div class="card">
+    <h3>Challenge 1: impulse from a force sensor (experimental design and analysis)</h3>
+    <p>A 0.50 kg cart moving at 2.2 m/s toward a force sensor bounces off it. A motion sensor shows it leaving at 1.8 m/s. The force sensor records the graph below.</p>
+    <div class="fig" style="max-width:640px"><svg id="c1Svg" role="img" aria-label="Force versus time recorded by the force sensor"></svg></div>
+    <div class="qbox" id="c1q"></div>
+    <div class="qbox" id="c1q2"></div>
+    <details><summary>Discussion: designing this experiment well</summary><p class="small">Two independent measurements (area under the F–t graph, and m(v<sub>f</sub> − v<sub>i</sub>) from the motion sensor) should agree: that is a test of the impulse–momentum theorem. Use a level track, so gravity and the normal force cancel and friction is small compared with the sensor force; sample the force sensor quickly (at least 1000 Hz) so the short pulse is captured; and repeat with a softer bumper (a spring) to show that the area stays the same while the peak drops and the pulse widens.</p></details>
+  </div>
+  <div class="card">
+    <h3>Challenge 2: momentum bar charts (translation between representations)</h3>
+    <div class="qbox" id="c2q" style="margin-top:0"></div>
+  </div>
+  <div class="card">
+    <h3>Challenge 3: the ballistic pendulum (symbolic derivation)</h3>
+    <p>A bullet of mass m moving horizontally at speed v embeds itself in a wooden block of mass M hanging on light strings. The block swings up to a maximum height h. Derive v in terms of m, M, h and g.</p>
+    <div class="steps" id="c3steps">
+      <div class="st"><b class="k">Two stages, two laws.</b> Stage 1 is a very short perfectly inelastic collision: use momentum. Stage 2 is the swing: only gravity and tension act, and tension does no work, so use mechanical energy.</div>
+      <div class="st"><b class="k">Stage 1 (momentum):</b> mv = (m + M)V → V = mv/(m + M).</div>
+      <div class="st"><b class="k">Stage 2 (energy):</b> ½(m + M)V² = (m + M)gh → V = √(2gh).</div>
+      <div class="st"><b class="k">Combine:</b> mv/(m + M) = √(2gh) → <b>v = ((m + M)/m)√(2gh)</b>.</div>
+      <div class="st"><b class="k">Why not energy all the way?</b> The collision is perfectly inelastic. Most of the bullet's kinetic energy becomes thermal energy and deformation of the wood. The fraction of K that survives the collision is m/(m + M), which for a 10 g bullet in a 2 kg block is under 0.5%.</div>
+      <div class="st"><b class="k">Check:</b> heavier block (bigger M) → same h requires a faster bullet ✓. Units: √(m/s² · m) = m/s ✓.</div>
+    </div>
+    <div class="row"><button class="btn pri" data-steps="c3steps">Next step</button><button class="btn" data-all="c3steps">Show all</button></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="teacher">
+<div class="wrap">
+  <div class="kick">Teacher's corner</div>
+  <h2>Teaching momentum with confidence</h2>
+  <p class="lead">Momentum is often the unit where students finally see why Newton's third law matters. Keep coming back to "equal and opposite forces, for the same time".</p>
+  <details open><summary>Where this sits in the course and exam</summary><ul class="clean small">
+    <li>Unit 4 is 10–15% of the multiple-choice section, about 10–15 class periods.</li>
+    <li>Quantitative in 1D; semi-quantitative in 2D (set up, reason about directions and changes; no simultaneous-equation solving).</li>
+    <li>Changing-mass systems (rockets) are qualitative only. Collision problems often combine with Unit 3 energy (ballistic pendulum, spring after a collision).</li>
+  </ul></details>
+  <details><summary>Suggested sequence (about 2–3 weeks)</summary><ol class="small">
+    <li>Momentum and the egg-drop impulse challenge (Stations 1–2).</li>
+    <li>Bouncing and the sign of Δp; F–t graphs (Station 3).</li>
+    <li>Systems, explosions, conservation (Station 4).</li>
+    <li>Cart collision lab with motion sensors or video (Station 5).</li>
+    <li>Elastic vs inelastic, combined momentum–energy problems (Station 6).</li>
+    <li>Real-world applications and 2D vector reasoning (Station 7).</li>
+  </ol></details>
+  <details><summary>Demonstrations</summary><ul class="clean small">
+    <li><b>Egg into a bedsheet:</b> throw a raw egg hard into a sheet held loosely by two students. It survives.</li>
+    <li><b>Rubber ball vs clay ball</b> hitting a standing block: the bouncy one knocks it over.</li>
+    <li><b>Newton's cradle:</b> why do two balls come out, not one ball twice as fast? (Only two balls conserve both momentum and kinetic energy.)</li>
+    <li><b>Skateboard throw:</b> a student on a skateboard throws a medicine ball and rolls backward.</li>
+    <li><b>Spring-plunger carts:</b> explosion from rest; with a 2:1 mass ratio, place bumpers at 1:2 distances and they hit at the same time.</li>
+    <li><b>Basketball and tennis ball stacked and dropped:</b> the tennis ball flies very high (momentum and energy transfer).</li>
+  </ul></details>
+  <details><summary>Three labs, ready to run</summary><div class="scroll"><table class="small">
+    <tr><th></th><th>Impulse–momentum</th><th>Conservation in collisions</th><th>Explosions</th></tr>
+    <tr><th>Question</th><td>Does the area under F–t equal Δp?</td><td>Is total momentum the same before and after? Is K?</td><td>How do the velocities of two carts pushed apart depend on their masses?</td></tr>
+    <tr><th>Independent</th><td>Bumper type (hard, spring, foam)</td><td>Masses; collision type (magnets, Velcro)</td><td>Mass of cart 2</td></tr>
+    <tr><th>Dependent</th><td>F–t graph area; velocities</td><td>Velocities before and after</td><td>Velocities (or distances in equal times)</td></tr>
+    <tr><th>Instruments</th><td>Force sensor, motion sensor</td><td>Motion sensors, photogates or video</td><td>Photogates, video, or timing to bumpers</td></tr>
+    <tr><th>Analysis</th><td>Compare ∫F dt with mΔv</td><td>Σp and ΣK before vs after; % change</td><td>Plot v₁/v₂ against m₂/m₁: slope 1</td></tr>
+    <tr><th>Uncertainty</th><td>Sensor sampling rate; friction</td><td>Track friction; timing the instant before/after</td><td>Unequal release; friction</td></tr>
+  </table></div></details>
+  <details><summary>Questions to ask in class</summary><ul class="clean small">
+    <li>"What is your system? Is anything outside it pushing during the collision?"</li>
+    <li>"Which object feels the bigger force? Which has the bigger Δv?"</li>
+    <li>"Is kinetic energy conserved? How would you check?"</li>
+    <li>"Two carts stick together. Could they both end up at rest?" (Only if the total momentum was zero.)</li>
+    <li>"Why does a bouncing ball need a bigger impulse than a sticking ball?"</li>
+  </ul></details>
+  <details><summary>Simple English for ESL learners</summary><div class="scroll"><table class="small">
+    <tr><th>Idea</th><th>Simple English</th></tr>
+    <tr><td>Momentum</td><td>"Mass times velocity. How hard it is to stop. It has a direction."</td></tr>
+    <tr><td>Impulse</td><td>"Force times time. It changes the momentum."</td></tr>
+    <tr><td>Conserved</td><td>"The total stays the same."</td></tr>
+    <tr><td>Isolated system</td><td>"Nothing outside pushes or pulls on it."</td></tr>
+    <tr><td>Elastic</td><td>"They bounce. No kinetic energy is lost."</td></tr>
+    <tr><td>Inelastic</td><td>"Some kinetic energy becomes heat, sound or bending."</td></tr>
+    <tr><td>Perfectly inelastic</td><td>"They stick together and move together."</td></tr>
+  </table></div><p class="small">Sentence frame: "Before the collision, the total momentum is <u>___</u>. After the collision, it is <u>___</u>, because <u>[no / a]</u> net external force acts on the system."</p></details>
+  <details><summary>Tough student questions, and good answers</summary><div class="small">
+    <p><b>"If momentum is always conserved, why does a rolling ball stop?"</b> Momentum is conserved for an isolated <em>system</em>. Friction from the floor is external to the ball. Include the floor and Earth, and the momentum the ball loses goes into Earth, which is too massive to notice.</p>
+    <p><b>"How can kinetic energy disappear if energy is conserved?"</b> It does not disappear. It becomes thermal energy, sound and the energy of permanent deformation. Total energy is conserved; kinetic energy alone is not.</p>
+    <p><b>"How does a rocket move in space with nothing to push against?"</b> It pushes on its own exhaust. The exhaust pushes back on the rocket (third law). The total momentum of rocket + exhaust stays zero.</p>
+    <p><b>"Why do two balls come out of a Newton's cradle, not one ball at twice the speed?"</b> One ball at 2v would conserve momentum but double the kinetic energy (½m(2v)² = 2mv²). Only two balls at v conserve both.</p>
+  </div></details>
+</div>
+</section>
+
+<section class="band alt" id="mastery">
+<div class="wrap">
+  <div class="kick">Mastery check</div>
+  <h2>Are you ready for Unit 5: Torque and Rotational Dynamics?</h2>
+  <p class="lead">Twelve questions, one attempt each, then a concept-by-concept report.</p>
+  <div id="mList"></div>
+  <div class="card" id="mReport" hidden>
+    <h3>Your readiness report</h3>
+    <div class="row"><b class="score" id="mScore"></b><span id="mVerdict" class="big"></span></div>
+    <div id="mCats" style="margin-top:12px"></div>
+    <div id="mRevisit"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="mRetake">Retake the mastery check</button></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Reflection</h3>
+    <p class="small mute">Saved in this browser only.</p>
+    <label class="small" for="r1">1. Explain to a student, using Newton's third law, why momentum is conserved in a collision.</label><textarea id="r1"></textarea>
+    <label class="small" for="r2">2. Why is kinetic energy not always conserved when momentum is?</label><textarea id="r2"></textarea>
+    <label class="small" for="r3">3. Which demonstration from this unit will you use first, and what question will you ask?</label><textarea id="r3"></textarea>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Coming next: Unit 5, Torque and Rotational Dynamics</h3><p>Everything so far has been about objects moving as a whole. Next, objects spin: torque is the rotational version of force, and rotational inertia the rotational version of mass.</p></div>
+</div>
+</section>
+
+<footer><div class="wrap">AP Physics 1 · Unit 4 Linear Momentum (Topics 4.1–4.4). Learning objective codes follow the College Board AP Physics 1 Course and Exam Description, Fall 2026 edition. Egg breaking force and surface stopping times are illustrative estimates. AP is a registered trademark of the College Board, which does not endorse this material.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clean=v=>Math.abs(v)<1e-9?0:v;
+const f=(v,d=1)=>{v=clean(v);let s=(Math.round(v*10**d)/10**d).toFixed(d);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return s.replace('-','−')};
+const sf=(v,d=1)=>{const s=f(v,d);return (clean(Math.round(v*10**d))>0?'+':'')+s};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={ink:'#eaf1fb',mute:'#a7b8d0',dim:'#7a8fae',line:'#28436b',grid:'#1f3557',teal:'#2dd4bf',sky:'#60a5fa',coral:'#fb7185',violet:'#c4b5fd',ok:'#4ade80'};
+function niceStep(range,n){const raw=range/Math.max(1,n);const p=10**Math.floor(Math.log10(raw));const m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function arrowSvg(x1,y,x2,col,lab,w=3){const d=x2-x1;if(Math.abs(d)<3)return `<circle cx="${x1}" cy="${y}" r="3.5" fill="${col}"/>`+(lab?`<text x="${x1+8}" y="${y-6}" fill="${col}" font-size="12">${lab}</text>`:'');const s=Math.sign(d),h=Math.min(10,Math.abs(d)*.6);return `<line x1="${x1}" y1="${y}" x2="${x2-s*h}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y} ${x2-s*h},${y-6} ${x2-s*h},${y+6}" fill="${col}"/>`+(lab?`<text x="${(x1+x2)/2}" y="${y-8}" fill="${col}" font-size="12" text-anchor="middle">${lab}</text>`:'')}
+
+/* ---------- generic graph ---------- */
+function graph(svg,o){
+  const W=svg.clientWidth||500,H=svg.clientHeight||170,narrow=W<380;
+  const L=narrow?34:44,R=10,Tp=10,B=24,pw=W-L-R,ph=H-Tp-B,T=o.T,N=160;
+  const fs=[o.f].concat(o.g2?[o.g2]:[]);let lo=0,hi=0;
+  fs.forEach(fn=>{for(let i=0;i<=N;i++){const y=fn(T*i/N);if(y<lo)lo=y;if(y>hi)hi=y}});
+  if(o.ymin!=null){lo=Math.min(lo,o.ymin);hi=Math.max(hi,o.ymax)}
+  if(hi-lo<1e-6){hi+=1;lo-=1}
+  const pad=(hi-lo)*.08;hi+=pad;lo-=pad;
+  const X=t=>L+t/T*pw,Y=y=>Tp+(hi-y)/(hi-lo)*ph;
+  let s='';const ys=niceStep(hi-lo,narrow?3:5);
+  for(let v=Math.ceil(lo/ys)*ys;v<=hi;v+=ys){const yy=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${C.grid}"/><text x="${L-5}" y="${yy+4}" fill="${C.dim}" font-size="11" text-anchor="end">${f(v,ys<1?1:0)}</text>`}
+  const xs=niceStep(T,narrow?4:8);
+  for(let t=0;t<=T+1e-9;t+=xs){s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${Tp+ph}" stroke="${C.grid}"/><text x="${X(t)}" y="${H-7}" fill="${C.dim}" font-size="11" text-anchor="middle">${f(t,xs<1?1:0)}</text>`}
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="${C.mute}" stroke-width="1.3"/><line x1="${L}" x2="${L}" y1="${Tp}" y2="${Tp+ph}" stroke="${C.mute}"/>`;
+  s+=`<text x="${W-R}" y="${Tp+11}" fill="${C.mute}" font-size="11" text-anchor="end">t (s) →</text>`;
+  const id=svg.id+'c';s+=`<defs><clipPath id="${id}a"><rect x="${L}" y="${Tp}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  if(o.shade&&o.tc>0){
+    let p=`M${X(0)},${Y(0)}`;const n=Math.max(2,Math.ceil(80*o.tc/T));for(let i=0;i<=n;i++){const t=o.tc*i/n;p+=` L${X(t)},${Y(o.f(t))}`}p+=` L${X(o.tc)},${Y(0)} Z`;
+    s+=`<defs><clipPath id="${id}p"><rect x="0" y="0" width="${W}" height="${Y(0)}"/></clipPath><clipPath id="${id}n"><rect x="0" y="${Y(0)}" width="${W}" height="${H}"/></clipPath></defs>`;
+    s+=`<path d="${p}" fill="${o.posCol||C.teal}" fill-opacity=".32" clip-path="url(#${id}p)"/><path d="${p}" fill="${C.coral}" fill-opacity=".28" clip-path="url(#${id}n)"/>`;
+  }
+  const path=fn=>{let d='';for(let i=0;i<=N;i++){const t=T*i/N;d+=(i?' L':'M')+X(t).toFixed(1)+','+Y(fn(t)).toFixed(1)}return d};
+  if(o.g2)s+=`<path d="${path(o.g2)}" fill="none" stroke="${C.violet}" stroke-width="3" stroke-dasharray="7 6"/>`;
+  s+=`<path d="${path(o.f)}" fill="none" stroke="${o.color||C.ink}" stroke-width="2.6"/>`;
+  s+=`<g clip-path="url(#${id}a)">`;if(o.secant){const [a,b]=o.secant;s+=`<line x1="${X(a)}" y1="${Y(o.f(a))}" x2="${X(b)}" y2="${Y(o.f(b))}" stroke="${C.violet}" stroke-width="2.2"/><circle cx="${X(b)}" cy="${Y(o.f(b))}" r="4.5" fill="${C.violet}"/>`}
+  if(o.tan!=null&&o.tc!=null){const t0=o.tc,y0=o.f(t0),dt=T/5;const ya=y0-o.tan*dt,yb=y0+o.tan*dt;s+=`<line x1="${X(t0-dt)}" y1="${Y(ya)}" x2="${X(t0+dt)}" y2="${Y(yb)}" stroke="${C.sky}" stroke-width="2" stroke-dasharray="${o.secant?'0':'5 4'}"/>`}s+='</g>';
+  if(o.tc!=null){s+=`<line x1="${X(o.tc)}" x2="${X(o.tc)}" y1="${Tp}" y2="${Tp+ph}" stroke="${C.mute}" stroke-dasharray="3 4"/><circle cx="${X(o.tc)}" cy="${Y(o.f(o.tc))}" r="5" fill="${o.color||C.ink}" stroke="#0c1726" stroke-width="2"/>`}
+  if(o.ylab)s+=`<text x="${L+6}" y="${Tp+13}" fill="${C.mute}" font-size="11.5">${o.ylab}</text>`;
+  svg.innerHTML=s;
+}
+
+/* ---------- MCQ + numeric engine ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function mcq(el,q,mode,done){
+  const opts=q.keep?q.o.map((o,i)=>({o,i})):shuffle(q.o.map((o,i)=>({o,i})));
+  el.innerHTML=(q.h?`<div class="qh">${q.h}</div>`:'')+`<p class="q">${q.q}</p>${q.fig?`<div class="qfig">${q.fig}</div>`:''}<div class="opts">${opts.map(({o},k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${o[0]}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+  let first=true,fin=false;const fb=el.querySelector('.fb');
+  el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    if(fin)return;const k=+b.dataset.k,o=opts[k].o,ok=o[1];
+    if(ok||mode==='once'){
+      fin=true;el.querySelectorAll('.opt').forEach((bb,kk)=>{bb.disabled=true;if(opts[kk].o[1])bb.classList.add('right')});
+      if(!ok)b.classList.add('wrong');
+      fb.innerHTML=(ok?`<span class="y">${first?'Correct.':'Correct now.'}</span> `:`<span class="n">Not this one.</span> `)+o[2]+
+       `<div class="why"><b>Why each choice is right or wrong:</b><ul class="clean">${opts.map(({o:oo},kk)=>`<li><span class="${oo[1]?'ok':'bad'}">${String.fromCharCode(65+kk)} ${oo[1]?'✓':'✗'}</span> ${oo[2]}</li>`).join('')}</ul></div>`+(q.x?`<div class="note t small">${q.x}</div>`:'');
+      done&&done(first&&ok);
+    }else{b.classList.add('wrong');b.disabled=true;fb.innerHTML=`<span class="n">Not quite.</span> ${o[2]} Try again.`}
+    first=false;
+  }));
+}
+function numq(el,q,mode,done){
+  el.innerHTML=(q.h?`<div class="qh">${q.h}</div>`:'')+`<p class="q">${q.q}</p>${q.fig?`<div class="qfig">${q.fig}</div>`:''}<div class="numrow"><input type="text" inputmode="decimal" aria-label="Your answer"><span>${q.u}</span><button class="btn pri">Check</button>${q.hint?'<button class="btn hb">Hint</button>':''}</div><div class="fb" aria-live="polite"></div>`;
+  const inp=el.querySelector('input'),fb=el.querySelector('.fb');let first=true,fin=false;
+  const check=()=>{if(fin)return;const v=parseFloat(inp.value.replace('−','-').replace(',','.'));if(isNaN(v)){fb.innerHTML='<span class="n">Enter a number.</span>';return}
+    const ok=Math.abs(v-q.a)<=Math.max(Math.abs(q.a)*(q.tol||0.03),0.051);
+    if(ok||mode==='once'){fin=true;inp.disabled=true;el.querySelectorAll('.btn').forEach(b=>b.disabled=true);
+      fb.innerHTML=(ok?`<span class="y">${first?'Correct.':'Correct now.'}</span>`:`<span class="n">Not quite.</span> The answer is <b>${f(q.a,q.d??1)} ${q.u}</b>.`)+`<div class="note t small">${q.x}</div>`;done&&done(first&&ok)}
+    else{fb.innerHTML=`<span class="n">Not quite.</span> ${q.wrong||'Check your signs and units, then try again.'}`;el.querySelector('.numrow').classList.remove('shake');void el.offsetWidth;el.querySelector('.numrow').classList.add('shake')}
+    first=false};
+  el.querySelector('.btn.pri').addEventListener('click',check);inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  const hb=el.querySelector('.hb');if(hb)hb.addEventListener('click',()=>{fb.innerHTML=`<span class="mute">Hint:</span> ${q.hint}`});
+}
+function ask(el,q,mode,done){(q.a!=null?numq:mcq)(el,q,mode,done)}
+
+/* mini static graph for questions: series [{pts:[[t,y]...],col,lab}] */
+function mini(series,o={}){
+  const W=300,H=170,L=34,R=10,Tp=12,B=26,pw=W-L-R,ph=H-Tp-B;const T=o.T||Math.max(...series.flatMap(s=>s.pts.map(p=>p[0])));
+  const ally=series.flatMap(s=>s.pts.map(p=>p[1]));let lo=o.lo??Math.min(0,...ally),hi=o.hi??Math.max(0,...ally);if(hi-lo<1e-6){hi+=1;lo-=1}
+  const X=t=>L+t/T*pw,Y=y=>Tp+(hi-y)/(hi-lo)*ph;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.al||'graph'}">`;
+  if(o.ticks){const ys=niceStep(hi-lo,4);for(let v=Math.ceil(lo/ys)*ys;v<=hi+1e-9;v+=ys)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.grid}"/><text x="${L-4}" y="${Y(v)+4}" fill="${C.dim}" font-size="10" text-anchor="end">${f(v,0)}</text>`;
+    const xs=niceStep(T,6);for(let t=0;t<=T+1e-9;t+=xs)s+=`<text x="${X(t)}" y="${H-8}" fill="${C.dim}" font-size="10" text-anchor="middle">${f(t,0)}</text>`}
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="${C.mute}"/><line x1="${L}" x2="${L}" y1="${Tp}" y2="${Tp+ph}" stroke="${C.mute}"/>`;
+  s+=`<text x="${L+4}" y="${Tp+10}" fill="${C.mute}" font-size="11">${o.y||''}</text><text x="${W-R}" y="${Y(0)-4}" fill="${C.mute}" font-size="10.5" text-anchor="end">t${o.ticks?' (s)':''}</text>`;
+  series.forEach(se=>{const d=se.fn?Array.from({length:61},(_,i)=>{const t=T*i/60;return (i?'L':'M')+X(t).toFixed(1)+','+Y(se.fn(t)).toFixed(1)}).join(' '):se.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+    s+=`<path d="${d}" fill="none" stroke="${se.col||C.sky}" stroke-width="2.6"/>`;if(se.lab){const p=se.pts[se.pts.length-1];s+=`<text x="${X(p[0])-4}" y="${Y(p[1])-7}" fill="${se.col||C.sky}" font-size="12" text-anchor="end">${se.lab}</text>`}});
+  return s+'</svg>';
+}
+const FC={g:'#facc15',n:'#4ade80',t:'#c4b5fd',f:'#fb923c',s:'#f472b6',p:'#e2e8f0',net:'#fb7185'};
+const G=10;
+function arr(x1,y1,x2,y2,col,lab,w=3,dash){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<3)return '';const ux=dx/L,uy=dy/L,h=Math.min(11,L*.5),bx=x2-ux*h,by=y2-uy*h;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"${dash?' stroke-dasharray="6 5"':''}/><polygon points="${x2},${y2} ${bx-uy*6},${by+ux*6} ${bx+uy*6},${by-ux*6}" fill="${col}"/>`+(lab?`<text x="${x2+ux*14}" y="${y2+uy*14+4}" fill="${col}" font-size="12.5" text-anchor="middle">${lab}</text>`:'')}
+function fbd(cx,cy,list){const grp={};list.forEach(f=>{if(f.L>0.5){const k=Math.round(f.a);(grp[k]=grp[k]||[]).push(f)}});let s='';
+  Object.values(grp).forEach(g=>g.forEach((f,i)=>{const r=f.a*Math.PI/180,ux=Math.cos(r),uy=-Math.sin(r),o=(i-(g.length-1)/2)*13,px=-uy*o,py=ux*o;s+=arr(cx+px,cy+py,cx+px+ux*f.L,cy+py+uy*f.L,f.c,f.lab,3,f.dash)}));
+  return s+`<circle cx="${cx}" cy="${cy}" r="6" fill="${C.ink}"/>`}
+function plotPts(svg,o){const W=svg.clientWidth||500,H=svg.clientHeight||170,narrow=W<380,L=narrow?36:46,R=10,Tp=12,B=26,pw=W-L-R,ph=H-Tp-B;
+  const all=o.series.flatMap(s=>s.pts);let x0=o.xmin??Math.min(0,...all.map(p=>p[0])),x1=o.xmax??Math.max(1e-9,...all.map(p=>p[0])),y0=o.ymin??Math.min(0,...all.map(p=>p[1])),y1=o.ymax??Math.max(1e-9,...all.map(p=>p[1]));
+  if(x1-x0<1e-9)x1=x0+1;if(y1-y0<1e-9)y1=y0+1;if(o.ymax==null)y1+=(y1-y0)*.08;if(o.xmax==null)x1+=(x1-x0)*.06;
+  const X=x=>L+(x-x0)/(x1-x0)*pw,Y=y=>Tp+(y1-y)/(y1-y0)*ph;let s='';
+  const ys=niceStep(y1-y0,narrow?3:5),yd=ys<0.1?2:ys<1?1:0;for(let v=Math.ceil(y0/ys)*ys;v<=y1+1e-9;v+=ys)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.grid}"/><text x="${L-5}" y="${Y(v)+4}" fill="${C.dim}" font-size="11" text-anchor="end">${f(v,yd)}</text>`;
+  const xs=niceStep(x1-x0,narrow?4:7),xd=xs<0.1?2:xs<1?1:0;for(let v=Math.ceil(x0/xs)*xs;v<=x1+1e-9;v+=xs)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${Tp}" y2="${Tp+ph}" stroke="${C.grid}"/><text x="${X(v)}" y="${H-7}" fill="${C.dim}" font-size="11" text-anchor="middle">${f(v,xd)}</text>`;
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(Math.max(y0,Math.min(0,y1)))}" y2="${Y(Math.max(y0,Math.min(0,y1)))}" stroke="${C.mute}"/><line x1="${L}" x2="${L}" y1="${Tp}" y2="${Tp+ph}" stroke="${C.mute}"/>`;
+  s+=`<defs><clipPath id="${svg.id}k"><rect x="${L}" y="${Tp}" width="${pw}" height="${ph}"/></clipPath></defs><g clip-path="url(#${svg.id}k)">`;
+  if(o.fit)s+=`<line x1="${X(x0)}" y1="${Y(o.fit.m*x0+o.fit.b)}" x2="${X(x1)}" y2="${Y(o.fit.m*x1+o.fit.b)}" stroke="${o.fit.c||C.teal}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  o.series.forEach(se=>{if(se.line&&se.pts.length>1)s+=`<path d="${se.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${se.col}" stroke-width="2.4"/>`;if(se.dots)se.pts.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="${se.col}"/>`)});
+  s+='</g>'+`<text x="${L+6}" y="${Tp+12}" fill="${C.mute}" font-size="11.5">${o.ylab||''}</text><text x="${W-R}" y="${Tp+ph-6}" fill="${C.mute}" font-size="11.5" text-anchor="end">${o.xlab||''}</text>`;svg.innerHTML=s}
+function fitLine(pts,origin){const n=pts.length;if(n<2)return null;if(origin){const m=pts.reduce((a,p)=>a+p[0]*p[1],0)/pts.reduce((a,p)=>a+p[0]*p[0],0);return {m,b:0}}
+  const mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n,sxx=pts.reduce((a,p)=>a+(p[0]-mx)**2,0);if(sxx<1e-12)return null;const m=pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/sxx;return {m,b:my-m*mx}}
+const W_=svg=>svg.clientWidth||500,H_=svg=>svg.clientHeight||200;
+function boxSvg(x,y,w,h,col,lab){return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="6" fill="${col}" stroke="#0c1726" stroke-width="2"/>`+(lab?`<text x="${x}" y="${y+5}" fill="#0c1726" font-size="13" font-weight="600" text-anchor="middle">${lab}</text>`:'')}
+const EC={k:'#60a5fa',ug:'#facc15',us:'#f472b6',th:'#fb923c',w:'#2dd4bf',tot:'#c4b5fd'};
+/* bar chart: cols [{lab,v,c,given}] ; o.max, o.sep (indices to put a divider before), o.unit, o.neg */
+function bars(svg,cols,o={}){const W=W_(svg),H=H_(svg),n=cols.length,L=8,R=8,T=16,B=34,pw=W-L-R,ph=H-T-B;const mx=o.max||Math.max(1,...cols.map(c=>Math.abs(c.v)));
+  const neg=o.neg||cols.some(c=>c.v<0),y0=neg?T+ph*0.62:T+ph,sc=(neg?ph*0.62:ph)/mx,cw=pw/n;let s='';
+  if(o.grid&&mx<=10){for(let k=-(neg?Math.floor(mx*0.38/0.62):0);k<=mx;k++)s+=`<line x1="${L}" x2="${W-R}" y1="${y0-k*sc}" y2="${y0-k*sc}" stroke="${C.grid}"/>`}
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y0}" y2="${y0}" stroke="${C.mute}"/>`;
+  (o.sep||[]).forEach(i=>{s+=`<line x1="${L+i*cw}" x2="${L+i*cw}" y1="${T-6}" y2="${H-B+16}" stroke="${C.line}" stroke-width="2"/>`});
+  cols.forEach((c,i)=>{const x=L+i*cw+cw*.18,w=cw*.64,h=Math.abs(c.v)*sc;if(h>0.5)s+=`<rect x="${x}" y="${c.v>=0?y0-h:y0}" width="${w}" height="${h}" rx="3" fill="${c.c}" ${c.given?'fill-opacity=".55"':''}/>`;
+    if(o.vals!==false&&Math.abs(c.v)>1e-9)s+=`<text x="${x+w/2}" y="${c.v>=0?y0-h-4:y0+h+13}" fill="${C.ink}" font-size="${W<420?9.5:11}" text-anchor="middle">${o.fmt?o.fmt(c.v):f(c.v,0)}</text>`;
+    s+=`<text x="${x+w/2}" y="${H-B+16}" fill="${c.c}" font-size="${W<420?10:12}" text-anchor="middle">${c.lab}</text>`});
+  if(o.unit)s+=`<text x="${W-R}" y="${H-4}" fill="${C.dim}" font-size="10.5" text-anchor="end">${o.unit}</text>`;
+  if(o.heads)o.heads.forEach(([i,j,t])=>{s+=`<text x="${L+(i+j)/2*cw}" y="${T-4}" fill="${C.mute}" font-size="11" text-anchor="middle">${t}</text>`});
+  svg.innerHTML=s}
+const fJ=v=>Math.abs(v)>=10000?f(v/1000,1)+' kJ':f(v,0)+' J';
+const MC={c1:'#2dd4bf',c2:'#c4b5fd',tot:'#eaf1fb',imp:'#fb7185',k:'#60a5fa',th:'#fb923c'};
+function cart(x,y,w,col,lab){return `<rect x="${x-w/2}" y="${y-16}" width="${w}" height="24" rx="5" fill="${col}"/><circle cx="${x-w/3}" cy="${y+10}" r="5" fill="#0c1726" stroke="${col}" stroke-width="2"/><circle cx="${x+w/3}" cy="${y+10}" r="5" fill="#0c1726" stroke="${col}" stroke-width="2"/>`+(lab?`<text x="${x}" y="${y+1}" fill="#0c1726" font-size="12" font-weight="600" text-anchor="middle">${lab}</text>`:'')}
+function coll(m1,v1,m2,v2,e){const M=m1+m2,V=(m1*v1+m2*v2)/M,r=v1-v2;return [V-e*m2*r/M,V+e*m1*r/M]}
+
+/* ---------- progress & locks ---------- */
+let done=new Set(store.get('k4done',[])),unl=new Set(store.get('k4unl',[]));
+const names=['Momentum','Impulse','Bouncing','Systems','Collision lab','Elastic vs inelastic','Real world & 2D'];
+function refresh(){
+  $$('.station').forEach(s=>{const i=+s.dataset.st;s.classList.toggle('complete',done.has(i));s.classList.toggle('locked',i>1&&!done.has(i-1)&&!unl.has(i)&&!done.has(i))});
+  $('#roadmap').innerHTML=names.map((n,k)=>{const i=k+1,lk=i>1&&!done.has(i-1)&&!unl.has(i)&&!done.has(i);return `<a class="rm ${done.has(i)?'done':''} ${lk?'lock':''}" href="#s${i}"><span class="dot">${done.has(i)?'✓':i}</span><span>${n}</span></a>`}).join('')+`<a class="rm" href="#mastery"><span class="dot">★</span><span>Mastery check</span></a>`;
+  requestAnimationFrame(redrawAll)}
+function complete(i){if(!done.has(i)){done.add(i);store.set('k4done',[...done]);refresh()}}
+$$('.station .unlock').forEach(b=>b.addEventListener('click',()=>{const i=+b.closest('.station').dataset.st;unl.add(i);store.set('k4unl',[...unl]);refresh()}));
+
+/* ---------- hero ---------- */
+{const svg=$('#heroSvg');let t0=null;
+ function hero(ts){if(t0==null)t0=ts;let t=((ts-t0)/1000)%6;if(reduce)t=4;const y=150,tc=2;let x1,x2;
+  if(t<tc){x1=40+t*60;x2=260}else{x1=40+tc*60+(t-tc)*40;x2=x1+60}
+  let s=`<rect x="10" y="${y+18}" width="340" height="6" rx="3" fill="#24406a"/>`+cart(x1,y,56,MC.c1,'2 kg')+cart(x2,y,56,MC.c2,'1 kg');
+  s+=`<text x="20" y="28" fill="${C.mute}" font-size="14">2 kg at 3 m/s hits 1 kg at rest. They stick: 2 m/s together.</text>`;
+  const bx=380,by=210,u=18;s+=`<rect x="${bx-12}" y="50" width="176" height="200" rx="12" fill="#0d1d33" stroke="${C.line}"/>`;
+  const before=t<tc;const vals=before?[6,0,6]:[0,0,6];const labs=before?['p₁','p₂','total']:['p₁₂','','total'];
+  if(before){[[6,MC.c1,'p₁'],[0,MC.c2,'p₂'],[6,MC.tot,'total']].forEach(([v,c,l],i)=>{s+=`<rect x="${bx+i*52}" y="${by-v*u}" width="36" height="${v*u}" rx="3" fill="${c}"/><text x="${bx+18+i*52}" y="${by+18}" fill="${c}" font-size="12" text-anchor="middle">${l}</text>`})}
+  else{s+=`<rect x="${bx}" y="${by-6*u}" width="36" height="${6*u}" rx="3" fill="url(#hg)"/><defs><linearGradient id="hg"><stop offset="0" stop-color="${MC.c1}"/><stop offset="1" stop-color="${MC.c2}"/></linearGradient></defs><text x="${bx+18}" y="${by+18}" fill="${C.ink}" font-size="12" text-anchor="middle">p (stuck)</text><rect x="${bx+104}" y="${by-6*u}" width="36" height="${6*u}" rx="3" fill="${MC.tot}"/><text x="${bx+122}" y="${by+18}" fill="${C.ink}" font-size="12" text-anchor="middle">total</text>`}
+  s+=`<text x="${bx+76}" y="72" fill="${C.mute}" font-size="12" text-anchor="middle">${before?'before':'after'}: total = 6 kg·m/s</text>`;svg.innerHTML=s;if(!reduce)requestAnimationFrame(hero)}
+ requestAnimationFrame(hero);}
+$$('#hookPoll .btn').forEach(b=>b.addEventListener('click',()=>{$$('#hookPoll .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');store.set('k4poll',b.dataset.p);
+  $('#hookOut').textContent=b.dataset.p==='a'?'Correct instinct. The bouncing ball has a bigger change in momentum, so it gives the block a bigger impulse. Station 3 shows why.':'Most people pick this. Station 3 will change your mind.'}));
+
+/* ---------- S1 momentum ---------- */
+const OBJ=[['Bowling ball rolling',7,3],['Tennis serve',0.058,50],['Car creeping in a car park',1200,1],['Rifle bullet',0.01,400],['Cyclist',80,8],['Football (soccer) kick',0.43,30],['Loaded truck, slow',20000,0.5]];
+let od=[1,1];
+['#o1','#o2'].forEach((id,k)=>{$(id).innerHTML=OBJ.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('');$(id).value=k?3:2;$(id).addEventListener('change',pDraw)});
+$('#o1d').addEventListener('click',()=>{od[0]*=-1;$('#o1d').textContent=od[0]>0?'→':'←';pDraw()});$('#o2d').addEventListener('click',()=>{od[1]*=-1;$('#o2d').textContent=od[1]>0?'→':'←';pDraw()});
+function pDraw(){const A=OBJ[+$('#o1').value],B=OBJ[+$('#o2').value],pa=A[1]*A[2]*od[0],pb=B[1]*B[2]*od[1],Ka=.5*A[1]*A[2]**2,Kb=.5*B[1]*B[2]**2;
+  $('#pTab').innerHTML=`<thead><tr><th></th><th class="r">m</th><th class="r">v</th><th class="r">p = mv</th><th class="r">K = ½mv²</th></tr></thead><tbody><tr><td class="m1">A: ${A[0]}</td><td class="r">${A[1]} kg</td><td class="r">${od[0]<0?'−':''}${A[2]} m/s</td><td class="r">${f(pa,1)} kg·m/s</td><td class="r">${f(Ka,0)} J</td></tr><tr><td class="m2">B: ${B[0]}</td><td class="r">${B[1]} kg</td><td class="r">${od[1]<0?'−':''}${B[2]} m/s</td><td class="r">${f(pb,1)} kg·m/s</td><td class="r">${f(Kb,0)} J</td></tr><tr><td><b>Total</b></td><td></td><td></td><td class="r"><b>${f(pa+pb,1)}</b></td><td class="r"><b>${f(Ka+Kb,0)}</b></td></tr></tbody>`;
+  const svg=$('#pSvg'),W=W_(svg),H=H_(svg),mx=Math.max(Math.abs(pa),Math.abs(pb)),cx=W*.3,sc=(W*.25)/mx;let s=`<text x="${cx}" y="16" fill="${C.mute}" font-size="11.5" text-anchor="middle">momentum (to scale)</text><line x1="${cx}" x2="${cx}" y1="24" y2="${H-10}" stroke="${C.line}"/>`;
+  s+=arr(cx,H*.4,cx+pa*sc,H*.4,MC.c1,'A',4)+arr(cx,H*.72,cx+pb*sc,H*.72,MC.c2,'B',4);
+  const kx=W*.66,km=Math.max(Ka,Kb),kh=H-50;s+=`<text x="${kx+40}" y="16" fill="${C.mute}" font-size="11.5" text-anchor="middle">kinetic energy</text><rect x="${kx}" y="${H-20-Ka/km*kh}" width="30" height="${Ka/km*kh}" fill="${MC.c1}"/><rect x="${kx+46}" y="${H-20-Kb/km*kh}" width="30" height="${Kb/km*kh}" fill="${MC.c2}"/><text x="${kx+15}" y="${H-6}" fill="${MC.c1}" font-size="11" text-anchor="middle">A</text><text x="${kx+61}" y="${H-6}" fill="${MC.c2}" font-size="11" text-anchor="middle">B</text>`;svg.innerHTML=s;
+  const pr=Math.abs(pa)>Math.abs(pb)?'A':'B',kr=Ka>Kb?'A':'B';$('#pOut').innerHTML=`<b>${pr}</b> has more momentum (harder to stop with a given force in a given time). <b>${kr}</b> has more kinetic energy (can do more damage in a given distance).`+(pr!==kr?' <span class="mi">The rankings disagree: momentum and kinetic energy are different quantities.</span>':'')}
+
+/* ---------- S2 impulse ---------- */
+const SURF=[['Concrete',0.002],['Grass',0.02],['Pillow',0.1]];let sui=0;
+$('#surfBtns').innerHTML=SURF.map((s,i)=>`<button class="btn ${i?'':'on'}" data-su="${i}">${s[0]} (Δt ≈ ${s[1]*1000} ms)</button>`).join('');
+$$('[data-su]').forEach(b=>b.addEventListener('click',()=>{sui=+b.dataset.su;$$('[data-su]').forEach(x=>x.classList.toggle('on',x===b));egDraw()}));
+function egDraw(){const h=+$('#egH').value,m=.06,v=Math.sqrt(2*G*h),dp=m*v;$('#egHo').textContent=f(h)+' m';
+  const tau=SURF[sui][1],Fa=dp/tau,Fp=Math.PI*dp/(2*tau),T=0.12;
+  const pulse=t2=>t=>t<=t2?Math.PI*dp/(2*t2)*Math.sin(Math.PI*t/t2):0,N=600;
+  const ser=SURF.map((s,i)=>({pts:Array.from({length:N+1},(_,k)=>{const t=T*k/N;return [t*1000,pulse(s[1])(t)]}).concat(s[1]<0.005?[[s[1]*500,Math.PI*dp/(2*s[1])]]:[]).sort((a,b)=>a[0]-b[0]),col:i===sui?MC.imp:'#41577a',line:true}));
+  plotPts($('#egF'),{series:[ser[(sui+1)%3],ser[(sui+2)%3],ser[sui]],xmin:0,xmax:120,ymin:0,ymax:Fp*1.15,ylab:'F (N) on egg',xlab:'t (ms)'});
+  plotPts($('#egP'),{series:[{pts:Array.from({length:N+1},(_,k)=>{const t=T*k/N;return [t*1000,t<=tau?-dp+dp/2*(1-Math.cos(Math.PI*t/tau)):0]}),col:MC.tot,line:true}],xmin:0,xmax:120,ymin:-dp*1.2,ymax:dp*.2,ylab:'p (kg·m/s), up +',xlab:'t (ms)'});
+  $('#egDp').textContent=f(dp,3)+' kg·m/s';$('#egT').textContent=f(tau*1000,0)+' ms';$('#egFa').textContent=f(Fa,1)+' N';$('#egFp').textContent=f(Fp,1)+' N';
+  $('#egOut').innerHTML=Fp>25?'<span class="bad">Crack! The egg breaks.</span> Same impulse, but delivered in a short, sharp spike.':'<span class="ok">The egg survives.</span> Same impulse (same area), spread over a longer time.'}
+$('#egH').addEventListener('input',egDraw);
+
+/* ---------- S3 bounce ---------- */
+let bt=-1;
+function bDraw(){const m=+$('#bM').value,v=+$('#bV').value,e=+$('#bE').value,tau=+$('#bT').value,pi=m*v,pf=-e*m*v,dp=pf-pi,F=dp/tau;
+  $('#bMo').textContent=f(m,2)+' kg';$('#bVo').textContent=f(v)+' m/s';$('#bEo').textContent=e===0?'sticks':e===1?'perfect':f(e,2);$('#bTo').textContent=f(tau*1000,0)+' ms';
+  const svg=$('#bSvg'),W=W_(svg),H=H_(svg),wx=W-30,y=H/2+10;let x;if(bt<0)x=60;else if(bt<1)x=60+(wx-80)*bt;else x=wx-20-(wx-80)*(bt-1)*e;
+  let s=`<rect x="${wx}" y="10" width="16" height="${H-20}" fill="#64748b"/><line x1="10" x2="${wx}" y1="${y+20}" y2="${y+20}" stroke="${C.line}"/>`;s+=`<circle cx="${x}" cy="${y}" r="${10+m*10}" fill="#f97316"/>`;
+  const vv=bt<1?v:-e*v;if(Math.abs(vv)>0.01)s+=arr(x,y-30,x+vv*8,y-30,C.sky,'v',2.5);svg.innerHTML=s;
+  bars($('#bBars'),[{lab:'p before',v:pi,c:MC.tot},{lab:'p after',v:pf,c:MC.tot},{lab:'Δp = J',v:dp,c:MC.imp}],{neg:true,max:2*m*10*.55,unit:'kg·m/s',fmt:x=>f(x,2)});
+  $('#bOut').innerHTML=`+ = toward the wall. Δp = (${f(pf,2)}) − (${f(pi,2)}) = <b class="mi">${f(dp,2)} kg·m/s</b>. Average force on the ball = Δp/Δt = <b class="mi">${f(Math.abs(F),0)} N</b> away from the wall; the ball pushes the wall with the same ${f(Math.abs(F),0)} N.`+(e>0?` If it had stuck instead, the force would be ${f(m*v/tau,0)} N.`:'')}
+['#bM','#bV','#bE','#bT'].forEach(id=>$(id).addEventListener('input',()=>{bt=-1;bDraw()}));
+$('#bGo').addEventListener('click',()=>{bt=0;let last=null;const st=ts=>{if(last==null)last=ts;bt+=(ts-last)/900;last=ts;bDraw();if(bt<2)requestAnimationFrame(st)};requestAnimationFrame(st)});
+
+/* ---------- S4 systems ---------- */
+let fbE=false;$('#fbB').addEventListener('click',()=>{fbE=false;$('#fbB').classList.add('on');$('#fbBE').classList.remove('on');fbDraw()});$('#fbBE').addEventListener('click',()=>{fbE=true;$('#fbBE').classList.add('on');$('#fbB').classList.remove('on');fbDraw()});
+function fbDraw(){bars($('#fbSvg'),fbE?[{lab:'ball, start',v:0,c:MC.c1},{lab:'Earth, start',v:0,c:MC.c2},{lab:'ball, 1 s',v:-10,c:MC.c1},{lab:'Earth, 1 s',v:10,c:MC.c2},{lab:'total',v:0,c:MC.tot}]:[{lab:'ball, start',v:0,c:MC.c1},{lab:'impulse (gravity)',v:-10,c:MC.imp},{lab:'ball, 1 s',v:-10,c:MC.c1}],{neg:true,max:12,unit:'kg·m/s (up +)'});
+  $('#fbOut').innerHTML=fbE?'<b>Ball + Earth:</b> the ball pulls Earth up as hard as Earth pulls the ball down. After 1 s Earth has +10 kg·m/s: a velocity of about 2 × 10⁻²⁴ m/s. Total momentum stays zero.':'<b>Ball only (1 kg, dropped):</b> gravity is an external force of 10 N. In 1 s it delivers an impulse of −10 N·s, so the ball\'s momentum changes from 0 to −10 kg·m/s. Momentum is <em>not</em> conserved for this system.'}
+let ext=-1;
+function exDraw(){const m1=+$('#exM1').value,m2=+$('#exM2').value,E=+$('#exE').value,M=m1+m2,v1=-Math.sqrt(2*E*m2/(m1*M)),v2=Math.sqrt(2*E*m1/(m2*M));['exM1','exM2'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value+' kg');$('#exEo').textContent=E+' J';
+  const svg=$('#exSvg'),W=W_(svg),H=H_(svg),cx=W/2,y=H/2+8,sc=W/14,t=Math.max(0,ext);const x1=cx-30+v1*t*sc,x2=cx+30+v2*t*sc,xcm=(m1*x1+m2*x2)/M;
+  let s=`<rect x="0" y="${y+18}" width="${W}" height="6" fill="#24406a"/>`;if(ext<0)s+=`<path d="${(()=>{let d=`M${cx-6},${y-4}`;for(let i=1;i<6;i++)d+=` L${cx-6+i*2.4},${y-4+(i%2?-7:7)}`;return d})()}" stroke="${C.ink}" stroke-width="2" fill="none"/>`;
+  s+=cart(x1,y,30+m1*12,MC.c1,'1')+cart(x2,y,30+m2*12,MC.c2,'2')+`<line x1="${xcm}" x2="${xcm}" y1="${y-40}" y2="${y+30}" stroke="${C.ink}" stroke-dasharray="4 4"/><text x="${xcm}" y="${y-44}" fill="${C.ink}" font-size="11" text-anchor="middle">centre of mass</text>`;svg.innerHTML=s;
+  const after=ext>=0;bars($('#exBars'),[{lab:'p₁',v:after?m1*v1:0,c:MC.c1},{lab:'p₂',v:after?m2*v2:0,c:MC.c2},{lab:'total',v:0,c:MC.tot}],{neg:true,max:Math.sqrt(2*E*m1*m2/M)*1.6,unit:'kg·m/s',fmt:x=>f(x,2)});
+  $('#exOut').innerHTML=`v₁ = <b class="m1">${f(v1,2)} m/s</b>, v₂ = <b class="m2">+${f(v2,2)} m/s</b>. Momenta: ${f(m1*v1,2)} and +${f(m2*v2,2)} kg·m/s, total 0. The speeds are in the ratio v₁/v₂ = m₂/m₁ = ${f(m2/m1,2)}, and the centre of mass never moves. (Kinetic energy: 0 → ${E} J, supplied by the spring.)`}
+['#exM1','#exM2','#exE'].forEach(id=>$(id).addEventListener('input',()=>{ext=-1;exDraw()}));
+$('#exGo').addEventListener('click',()=>{ext=0;let last=null;const st=ts=>{if(last==null)last=ts;ext+=(ts-last)/1000;last=ts;exDraw();if(ext<2.5)requestAnimationFrame(st)};requestAnimationFrame(st)});
+
+/* ---------- S5 collision lab ---------- */
+let clt=-1,clPred=null;
+function clP(){const m1=+$('#clM1').value,v1=+$('#clV1').value,m2=+$('#clM2').value,v2=+$('#clV2').value,e=+$('#clE').value,x1=0.8,x2=3.2,w=0.4;
+  const hit=v1>v2,tc=hit?(x2-x1-w)/(v1-v2):Infinity;const [u1,u2]=hit?coll(m1,v1,m2,v2,e):[v1,v2];return {m1,v1,m2,v2,e,x1,x2,w,hit,tc,u1,u2}}
+function clPos(p,t){if(t<=p.tc)return [p.x1+p.v1*t,p.x2+p.v2*t];const a=p.x1+p.v1*p.tc,b=p.x2+p.v2*p.tc;return [a+p.u1*(t-p.tc),b+p.u2*(t-p.tc)]}
+function clDraw(){const p=clP();$('#clM1o').textContent=p.m1+' kg';$('#clM2o').textContent=p.m2+' kg';$('#clV1o').textContent=sf(p.v1,2)+' m/s';$('#clV2o').textContent=sf(p.v2,2)+' m/s';$('#clEo').textContent=f(p.e,2);
+  const t=Math.max(0,clt),[a,b]=clPos(p,t),svg=$('#clSvg'),W=W_(svg),H=H_(svg),sc=(W-20)/4,X=x=>10+x*sc,y=H/2+6;let s=`<rect x="0" y="${y+18}" width="${W}" height="6" fill="#24406a"/>`;for(let k=0;k<=4;k++)s+=`<text x="${X(k)}" y="${y+40}" fill="${C.dim}" font-size="10.5" text-anchor="middle">${k} m</text>`;
+  s+=cart(X(a),y,p.w*sc,MC.c1,'1')+cart(X(b),y,p.w*sc,MC.c2,'2');const va=t>p.tc?p.u1:p.v1,vb=t>p.tc?p.u2:p.v2;s+=arr(X(a),y-28,X(a)+va*22,y-28,MC.c1,'',2.5)+arr(X(b),y-28,X(b)+vb*22,y-28,MC.c2,'',2.5);
+  if(!p.hit)s+=`<text x="${W/2}" y="20" fill="${C.coral}" font-size="12.5" text-anchor="middle">Cart 1 is not catching cart 2: no collision. Make v₁ > v₂.</text>`;svg.innerHTML=s;
+  const after=clt>p.tc;const P1=p.m1*p.v1,P2=p.m2*p.v2,Q1=p.m1*p.u1,Q2=p.m2*p.u2,K1=.5*p.m1*p.v1**2,K2=.5*p.m2*p.v2**2,L1=.5*p.m1*p.u1**2,L2=.5*p.m2*p.u2**2;
+  const pm=Math.max(Math.abs(P1),Math.abs(P2),Math.abs(Q1),Math.abs(Q2),Math.abs(P1+P2),0.5);
+  bars($('#clPb'),[{lab:'p₁',v:P1,c:MC.c1},{lab:'p₂',v:P2,c:MC.c2},{lab:'Σ',v:P1+P2,c:MC.tot},{lab:'p₁′',v:after?Q1:0,c:MC.c1},{lab:'p₂′',v:after?Q2:0,c:MC.c2},{lab:'Σ′',v:after?Q1+Q2:0,c:MC.tot}],{neg:true,sep:[3],max:pm,heads:[[0,3,'before'],[3,6,'after']],fmt:x=>f(x,1),unit:'kg·m/s'});
+  const km=Math.max(K1+K2,0.5);bars($('#clKb'),[{lab:'K₁',v:K1,c:MC.c1},{lab:'K₂',v:K2,c:MC.c2},{lab:'Σ',v:K1+K2,c:MC.k},{lab:'Σ′',v:after?L1+L2:0,c:MC.k},{lab:'lost',v:after?K1+K2-L1-L2:0,c:MC.th}],{sep:[3],max:km,heads:[[0,3,'before'],[3,5,'after']],fmt:x=>f(x,2),unit:'J'});
+  const row=(l,a,b,c,d)=>`<tr><td>${l}</td><td class="r">${a}</td><td class="r">${b}</td><td class="r">${c}</td><td class="r">${d}</td></tr>`;
+  $('#clTab').innerHTML=`<thead><tr><th></th><th class="r">v before</th><th class="r">v after</th><th class="r">p before → after</th><th class="r">K before → after</th></tr></thead><tbody>`+
+   row('<span class="m1">Cart 1</span>',sf(p.v1,2),after?sf(p.u1,2):'?',`${f(P1,2)} → ${after?f(Q1,2):'?'}`,`${f(K1,2)} → ${after?f(L1,2):'?'}`)+row('<span class="m2">Cart 2</span>',sf(p.v2,2),after?sf(p.u2,2):'?',`${f(P2,2)} → ${after?f(Q2,2):'?'}`,`${f(K2,2)} → ${after?f(L2,2):'?'}`)+
+   row('<b>Total</b>','','',`<b>${f(P1+P2,2)} → ${after?f(Q1+Q2,2):'?'}</b>`,`<b>${f(K1+K2,2)} → ${after?f(L1+L2,2):'?'}</b>`)+'</tbody>';
+  const T=4,N=120,sa=[],sb=[],sm=[];for(let k=0;k<=N;k++){const tt=T*k/N,[q,r]=clPos(p,tt);sa.push([tt,q]);sb.push([tt,r]);sm.push([tt,(p.m1*q+p.m2*r)/(p.m1+p.m2)])}
+  plotPts($('#clX'),{series:[{pts:sa,col:MC.c1,line:true},{pts:sb,col:MC.c2,line:true},{pts:sm,col:'#94a3b8',line:true},{pts:clt>=0?[[Math.min(t,T),a],[Math.min(t,T),b]]:[],col:C.ink,dots:true}],xmin:0,xmax:T,ymin:-1,ymax:6,ylab:'x (m)',xlab:'t (s)'})}
+function clReset(){clt=-1;clPred=null;$$('#clPred .btn').forEach(b=>b.classList.remove('on'));$('#clPredOut').textContent='';clDraw()}
+['#clM1','#clV1','#clM2','#clV2','#clE'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='#clE')$$('[data-ty]').forEach(b=>b.classList.remove('on'));clReset()}));
+$$('[data-ty]').forEach(b=>b.addEventListener('click',()=>{$('#clE').value=b.dataset.ty;$$('[data-ty]').forEach(x=>x.classList.toggle('on',x===b));clReset()}));
+$$('#clPred .btn').forEach(b=>b.addEventListener('click',()=>{clPred=b.dataset.v;$$('#clPred .btn').forEach(x=>x.classList.toggle('on',x===b));$('#clPredOut').textContent='Now press Run.'}));
+$('#clReset').addEventListener('click',clReset);
+$('#clGo').addEventListener('click',()=>{clt=0;let last=null;const p=clP();const st=ts=>{if(last==null)last=ts;const nt=clt+(ts-last)/1000;last=ts;const [qa,qb]=clPos(p,nt),out=Math.min(qa,qb)<p.w/2||Math.max(qa,qb)>4-p.w/2;if(!out)clt=nt;clDraw();if(clt<4&&!out)requestAnimationFrame(st);else if(clPred&&p.hit){const res=Math.abs(p.u1)<0.01?'s':p.u1<0?'l':'r';$('#clPredOut').innerHTML=(res===clPred?'<span class="ok">✓ Your prediction was right.</span>':'<span class="bad">✗ Not what you predicted.</span>')+` Cart 1 ${res==='s'?'stopped':res==='l'?'moved left':'moved right'} at ${sf(p.u1,2)} m/s. Total momentum before and after: ${f(p.m1*p.v1+p.m2*p.v2,2)} kg·m/s.`}};requestAnimationFrame(st)});
+
+/* ---------- S6 elastic vs inelastic ---------- */
+function ieDraw(){const m1=+$('#ieM1').value,v1=+$('#ieV1').value,m2=+$('#ieM2').value,e=+$('#ieE').value,M=m1+m2,vcm=m1*v1/M,mu=m1*m2/M;['ieM1','ieM2'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value+' kg');$('#ieV1o').textContent=f(v1)+' m/s';$('#ieEo').textContent=e===0?'0 (stick)':e===1?'1 (elastic)':f(e,2);
+  const Kcm=.5*M*vcm*vcm,Ki=.5*mu*v1*v1,Kia=Ki*e*e,[u1,u2]=coll(m1,v1,m2,0,e);
+  bars($('#ieBars'),[{lab:'K_cm',v:Kcm,c:C.teal},{lab:'K_int',v:Ki,c:MC.k},{lab:'total',v:Kcm+Ki,c:C.ink},{lab:'K_cm′',v:Kcm,c:C.teal},{lab:'K_int′',v:Kia,c:MC.k},{lab:'lost',v:Ki-Kia,c:MC.th}],{sep:[3],heads:[[0,3,'before'],[3,6,'after']],max:Math.max(.5,Kcm+Ki),fmt:x=>f(x,2),unit:'J'});
+  $('#ieOut').innerHTML=`v<sub>cm</sub> = m₁v₁/(m₁+m₂) = ${f(vcm,2)} m/s, so K<sub>cm</sub> = ${f(Kcm,2)} J is locked in. After: v₁′ = ${sf(u1,2)} m/s, v₂′ = ${sf(u2,2)} m/s. Kinetic energy lost: <b class="mth">${f(Ki-Kia,2)} J</b> (${f((Ki-Kia)/(Kcm+Ki||1)*100,0)}% of the total). Momentum lost: <b>0</b>.`}
+['#ieM1','#ieV1','#ieM2','#ieE'].forEach(id=>$(id).addEventListener('input',ieDraw));
+$$('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const [m1,m2]=b.dataset.sc.split(',').map(Number);$('#ieM1').value=m1;$('#ieM2').value=m2;$('#ieE').value=1;$('#ieV1').value=3;ieDraw();const [u1,u2]=coll(m1,3,m2,0,1);
+  $('#scOut').innerHTML=m1===m2?`Equal masses swap velocities: cart 1 stops (${sf(u1,2)}), cart 2 leaves at ${sf(u2,2)} m/s. This is Newton's cradle and a perfect head-on pool shot.`:m1>m2?`The heavy cart barely slows (${sf(u1,2)} m/s); the light one shoots off at ${sf(u2,2)} m/s, almost 2v₁. Like a bowling ball hitting a pin.`:`The light cart bounces back (${sf(u1,2)} m/s); the heavy one creeps forward (${sf(u2,2)} m/s). Like a ball bouncing off a wall.`}));
+
+/* ---------- S7 2D ---------- */
+function d2Draw(){const v=+$('#d2V').value,th=+$('#d2T').value*Math.PI/180,pAx=v*Math.cos(th),pAy=v*Math.sin(th),pBx=4-pAx,pBy=-pAy,vb=Math.hypot(pBx,pBy),ang=Math.atan2(-pBy,pBx)*180/Math.PI,Kr=(.5*v*v+.5*vb*vb)/8;
+  $('#d2Vo').textContent=f(v,2)+' m/s';$('#d2To').textContent=$('#d2T').value+'°';
+  $('#d2Out').innerHTML=`B must leave at <b class="m2">${f(vb,2)} m/s, ${f(ang,0)}° south of east</b>. Check y: A has +${f(pAy,2)}, B has ${f(pBy,2)}: total 0, as before. Check x: ${f(pAx,2)} + ${f(pBx,2)} = 4.00 ✓.<br>Kinetic energy after / before = <b>${f(Kr,2)}</b>: `+(Kr>1.005?'<span class="bad">more than 1: impossible for a collision (energy would be created).</span>':Kr>0.99?'<span class="ok">elastic (to rounding). For equal masses the two paths are then 90° apart.</span>':'inelastic.')+` Angle between the paths: ${f(+$('#d2T').value+ang,0)}°.`;
+  const svg=$('#d2Svg'),W=W_(svg),H=H_(svg),sc=Math.min(W*.18,H*.18),ox=W*.12,oy=H*.5;let s=`<text x="${ox}" y="20" fill="${C.mute}" font-size="12">Momentum vectors (kg·m/s), tip to tail</text>`;
+  s+=arr(ox,oy,ox+4*sc,oy,C.ink,'',3.5)+`<text x="${ox+2*sc}" y="${oy+20}" fill="${C.ink}" font-size="12" text-anchor="middle">p before (A)</text>`;
+  const ax=ox+pAx*sc,ay=oy-pAy*sc;s+=arr(ox,oy,ax,ay,MC.c1,'',3.5)+`<text x="${(ox+ax)/2-8}" y="${(oy+ay)/2-6}" fill="${MC.c1}" font-size="12" text-anchor="end">p_A′</text>`;
+  s+=arr(ax,ay,ox+4*sc,oy,MC.c2,'',3.5)+`<text x="${(ax+ox+4*sc)/2+8}" y="${(ay+oy)/2-6}" fill="${MC.c2}" font-size="12">p_B′</text>`;
+  const px=W*.62,py=H*.78,s2=sc*.55;s+=`<text x="${px}" y="${py-s2*2.6}" fill="${C.mute}" font-size="11.5">paths after the collision</text><circle cx="${px}" cy="${py}" r="5" fill="${C.ink}"/>`+arr(px,py,px+pAx*s2*.6,py-pAy*s2*.6,MC.c1,'A',2.5)+arr(px,py,px+pBx*s2*.6,py-pBy*s2*.6,MC.c2,'B',2.5);svg.innerHTML=s}
+['#d2V','#d2T'].forEach(id=>$(id).addEventListener('input',d2Draw));
+
+/* ---------- worked examples ---------- */
+const EX=[
+ {t:'Example 1 · Catching a baseball',p:'A 0.15 kg baseball arrives at 40 m/s. A catcher stops it (a) with a stiff hand in 0.010 s, (b) by pulling the glove back over 0.10 s. Find the average force in each case.',s:[
+  '<b class="k">Δp is the same:</b> 0 − 0.15 × 40 = −6.0 kg·m/s (taking the ball\'s direction as +).',
+  '<b class="k">(a):</b> F = Δp/Δt = −6.0/0.010 = <b>−600 N</b> (about the weight of a 60 kg person).',
+  '<b class="k">(b):</b> F = −6.0/0.10 = <b>−60 N</b>. Ten times the time, one tenth the force.',
+  '<b class="k">Meaning:</b> the glove cannot change the impulse needed; it can only change how the impulse is delivered.']},
+ {t:'Example 2 · A bounce off a wall',p:'A 0.50 kg ball hits a wall at 6.0 m/s and rebounds at 4.0 m/s. Contact lasts 0.020 s. Find the impulse and average force on the ball.',s:[
+  '<b class="k">Signs:</b> toward the wall +. v<sub>i</sub> = +6.0 m/s, v<sub>f</sub> = −4.0 m/s.',
+  '<b class="k">Δp:</b> 0.50 × (−4.0 − 6.0) = <b>−5.0 kg·m/s</b>. (Not 0.50 × 2 = 1.0!)',
+  '<b class="k">Force:</b> F = −5.0/0.020 = <b>−250 N</b>, i.e. 250 N away from the wall.',
+  '<b class="k">Kinetic energy:</b> 9.0 J → 4.0 J. The collision is inelastic; the wall + ball system dissipated 5.0 J.']},
+ {t:'Example 3 · Rear-end collision (perfectly inelastic)',p:'A 1500 kg car moving at 20 m/s rear-ends a 1000 kg car moving at 10 m/s in the same direction. They lock together. Find their speed just after, and the kinetic energy dissipated.',s:[
+  '<b class="k">System:</b> both cars. Road friction is small compared with the crash forces during the brief impact.',
+  '<b class="k">Momentum:</b> 1500(20) + 1000(10) = 2500v → v = 40 000/2500 = <b>16 m/s</b>.',
+  '<b class="k">Kinetic energy before:</b> ½(1500)(400) + ½(1000)(100) = 300 000 + 50 000 = 350 kJ.',
+  '<b class="k">After:</b> ½(2500)(16²) = 320 kJ. <b>Dissipated: 30 kJ</b> (bending metal, heat, sound).',
+  '<b class="k">Check:</b> 16 m/s lies between 10 and 20 ✓, and equals v<sub>cm</sub> before the crash ✓.']},
+ {t:'Example 4 · Rifle recoil (explosion)',p:'A 4.0 kg rifle fires a 0.010 kg bullet at 400 m/s. Find the recoil velocity and compare the kinetic energies.',s:[
+  '<b class="k">System:</b> rifle + bullet, initially at rest: total p = 0.',
+  '<b class="k">Momentum:</b> 0 = 0.010(400) + 4.0v → v = <b>−1.0 m/s</b> (backward).',
+  '<b class="k">Kinetic energy:</b> bullet ½(0.010)(400²) = 800 J; rifle ½(4.0)(1.0²) = 2.0 J.',
+  '<b class="k">Meaning:</b> equal and opposite momenta, but the bullet gets 400 times the energy (K = p²/2m). The energy came from the chemical energy of the powder.']},
+ {t:'Example 5 · Collision then spring (AP-style)',p:'A 2.0 kg cart at 3.0 m/s collides with and sticks to a 1.0 kg cart at rest. The pair then compresses a spring (k = 600 N/m) on a frictionless track. Find the maximum compression.',s:[
+  '<b class="k">Stage 1, collision (momentum):</b> 2.0 × 3.0 = 3.0v → v = 2.0 m/s.',
+  '<b class="k">Stage 2, spring (energy):</b> ½(3.0)(2.0²) = ½(600)x² → 6.0 = 300x² → x ≈ <b>0.14 m</b>.',
+  '<b class="k">Common error:</b> using energy across the collision: ½(2.0)(3.0²) = 9.0 J would give x ≈ 0.17 m. Wrong, because 3.0 J was dissipated when the carts stuck.']}
+];
+$('#exList').innerHTML=EX.map((e,i)=>`<div class="card"><h3>${e.t}</h3><p>${e.p}</p><div class="steps" id="ex${i}">${e.s.map(x=>`<div class="st">${x}</div>`).join('')}</div><div class="row"><button class="btn pri" data-steps="ex${i}">Next step</button><button class="btn" data-all="ex${i}">Show all</button></div></div>`).join('');
+$$('[data-steps]').forEach(b=>b.addEventListener('click',()=>{const n=$('#'+b.dataset.steps).querySelector('.st:not(.show)');if(n)n.classList.add('show');if(!$('#'+b.dataset.steps).querySelector('.st:not(.show)')){b.disabled=true;b.textContent='All steps shown'}}));
+$$('[data-all]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.all).querySelectorAll('.st').forEach(s=>s.classList.add('show'));const nb=document.querySelector(`[data-steps="${b.dataset.all}"]`);nb.disabled=true;nb.textContent='All steps shown'}));
+
+/* ---------- misconceptions ---------- */
+const MY=[
+ ['"If momentum is conserved, kinetic energy is conserved too."','Both are "conservation laws" with mv in them.','Momentum is conserved whenever there is no net external impulse; kinetic energy only in elastic collisions.','Inelastic collisions conserve momentum but convert K into thermal energy and deformation.','Collision lab with Velcro: show the two totals side by side.'],
+ ['"The heavier object exerts the bigger force in a collision."','The heavy object "wins".','Third law: equal and opposite forces for the same time, so equal and opposite impulses.','Equal |Δp|; the lighter object has the bigger |Δv|.','Two carts with force sensors on each bumper: identical graphs, mirror images.'],
+ ['"Momentum is always conserved for any object."','"Conservation of momentum" is remembered without the condition.','It applies to a system with no net external force.','A falling ball (alone) gains momentum from gravity. Ball + Earth: conserved.','Station 4 system toggle.'],
+ ['"A ball that sticks has a bigger change in momentum than one that bounces."','Stopping seems more dramatic.','Bouncing reverses the momentum: |Δp| = m(v + v′), more than mv.','The bouncing ball receives more impulse, and gives more to the wall.','Rubber vs clay ball knocking over a block.'],
+ ['"Impulse is a force."','The word sounds like a push.','Impulse is force × time: N·s, the same units as momentum.','Small force for a long time can equal a large force for a short time.','F–t graphs with the same area but different shapes.'],
+ ['"An explosion creates momentum."','Everything was still, then everything moves.','The pieces move in opposite directions with momenta that add to zero.','Total momentum after = total before = 0. Kinetic energy is created from stored energy.','Spring-plunger carts of unequal mass.'],
+ ['"In a perfectly inelastic collision, all the kinetic energy is lost."','"Perfectly" sounds like "completely".','The stuck-together pair still moves with v<sub>cm</sub>, carrying ½Mv<sub>cm</sub>².','Only the internal (relative-motion) kinetic energy can be lost; all of it is lost only if the total momentum was zero.','Station 6 K<sub>cm</sub>/K<sub>int</sub> bars.'],
+ ['"Momentum is a scalar; just add the sizes."','Kinetic energy and mass are scalars.','Momentum is a vector. Opposite directions subtract.','Two equal carts colliding head-on at equal speeds have total momentum zero.','Insist on a + direction drawn on every diagram.']
+];
+$('#mythList').innerHTML=MY.map(m=>`<details class="myth"><summary>${m[0]}</summary><div class="lab">What students think and why</div><p>${m[1]}</p><div class="lab">Why that is incorrect</div><p>${m[2]}</p><div class="lab">The correct physics</div><p class="tx" style="font-weight:400">${m[3]}</p><div class="lab">How to address it in class</div><p>${m[4]}</p></details>`).join('');
+
+/* ---------- checkpoints ---------- */
+const CP={
+ 1:{h:'Checkpoint 1',q:'Which has more momentum: a 2000 kg truck rolling at 1.0 m/s, or a 1.0 kg ball thrown at 30 m/s?',o:[['The truck',1,'Truck: 2000 kg·m/s. Ball: 30 kg·m/s.'],['The ball, because it is faster',0,'Momentum depends on mass too.'],['They are equal',0,'Calculate mv for each.'],['The truck has more kinetic energy instead',0,'Truck K = 1000 J, ball K = 450 J, so true, but the question is about momentum.']]},
+ 2:{h:'Checkpoint 2',q:'Why does bending your knees when you land from a jump reduce the force on your legs?',o:[['It increases the stopping time, so the same Δp needs a smaller force',1,'FΔt = Δp: Δp is fixed by your landing speed, so a bigger Δt means a smaller F.'],['It reduces your change in momentum',0,'You still go from your landing speed to zero.'],['It reduces your mass',0,'Mass does not change.'],['It reduces the impulse',0,'The impulse equals Δp, which is unchanged.']]},
+ 3:{h:'Checkpoint 3',q:'Two identical balls hit a wall at the same speed. Ball A sticks; ball B bounces back at the same speed. Which receives the larger impulse from the wall?',o:[['B, twice as much as A',1,'A: Δp = −mv. B: Δp = −2mv. Reversing the direction needs twice the change.'],['A, because it stops completely',0,'Stopping is only half of what B needs.'],['They are equal',0,'Final momenta differ: 0 vs −mv.'],['B, but only slightly more',0,'Exactly twice.']]},
+ 4:{h:'Checkpoint 4',q:'Two carts at rest are pushed apart by a spring between them (frictionless track). What is the total momentum afterwards?',o:[['Zero',1,'No external force: total stays at its initial value, zero. The carts have equal and opposite momenta.'],['The sum of the two speeds times the masses',0,'The momenta point in opposite directions, so they cancel.'],['It depends on which cart is heavier',0,'The heavier cart is slower; their momenta still cancel.'],['Equal to the spring energy',0,'Energy and momentum are different quantities.']]},
+ 5:{h:'Checkpoint 5',q:'A 2.0 kg cart at 3.0 m/s hits a 1.0 kg cart at rest. They stick together. What is their speed just after?',o:[['2.0 m/s',1,'2.0 × 3.0 = 3.0v → v = 2.0 m/s.'],['1.5 m/s',0,'Divide the total momentum (6.0) by the total mass (3.0).'],['3.0 m/s',0,'The moving mass increased, so the speed must drop.'],['1.0 m/s',0,'Check: total momentum 6.0 kg·m/s.']]},
+ 6:{h:'Checkpoint 6',q:'Which statement about a perfectly inelastic collision between two carts is correct?',o:[['Momentum is conserved and kinetic energy decreases',1,'The carts stick; some K becomes thermal energy and deformation. Momentum is unaffected.'],['Both momentum and kinetic energy are conserved',0,'That describes an elastic collision.'],['All the kinetic energy is lost',0,'Only if the total momentum is zero. Otherwise the pair keeps moving.'],['Momentum is lost but kinetic energy is conserved',0,'It is the other way round.']]},
+ 7:{h:'Checkpoint 7',q:'Puck A moves east and hits puck B, at rest. After the collision, A moves north-east. In which general direction must B move?',o:[['South-east',1,'Before, there was no north–south momentum. A now has a northward part, so B needs an equal southward part. Both share the eastward momentum.'],['North-east, like A',0,'Then the total would have a northward component, which did not exist before.'],['West',0,'The total eastward momentum must stay positive.'],['It could be any direction',0,'Momentum conservation fixes B\'s momentum exactly.']]}
+};
+for(let i=1;i<=7;i++)ask($('#cp'+i),CP[i],'retry',()=>complete(i));
+
+/* ---------- practice ---------- */
+const PR=[
+ {h:'Q1 · Units',q:'Which unit is equivalent to kg·m/s?',o:[['N·s',1,'N·s = (kg·m/s²)·s = kg·m/s. Impulse and momentum share units.'],['J',0,'J = kg·m²/s².'],['N/s',0,'That would be a rate of change of force.'],['W',0,'That is power.']]},
+ {h:'Q2 · Momentum',q:'What is the momentum of a 0.15 kg baseball moving at 40 m/s?',a:6,u:'kg·m/s',x:'p = 0.15 × 40 = 6.0 kg·m/s.'},
+ {h:'Q3 · Direction',q:'In which direction does an object\'s momentum point?',o:[['The direction of its velocity',1,'p = mv, and mass is a positive scalar.'],['The direction of the net force',0,'That is the direction of the <em>change</em> in momentum.'],['The direction of its acceleration',0,'A braking car moves forward but accelerates backward.'],['Momentum has no direction',0,'It is a vector.']]},
+ {h:'Q4 · Impulse',q:'A 200 N average force acts for 0.050 s. What impulse does it deliver?',a:10,u:'N·s',x:'J = FΔt = 200 × 0.050 = 10 N·s.'},
+ {h:'Q5 · Change in momentum',q:'A 0.50 kg ball moving at +8.0 m/s rebounds at −6.0 m/s. What is Δp (with sign)?',a:-7,u:'kg·m/s',x:'Δp = 0.50(−6.0 − 8.0) = −7.0 kg·m/s.',wrong:'Subtract with signs: v<sub>f</sub> − v<sub>i</sub> = −6.0 − (+8.0).'},
+ {h:'Q6 · F–t graph',q:'A force–time graph is a triangle: the force rises from 0 to 100 N and falls back to 0 over 0.040 s. What is the impulse?',fig:mini([{pts:[[0,0],[0.02,100],[0.04,0]],col:C.coral}],{ticks:true,y:'F (N)',T:0.05,al:'Triangular force pulse'}),a:2,u:'N·s',x:'Area = ½ × 0.040 × 100 = 2.0 N·s.'},
+ {h:'Q7 · Recoil',q:'A 60 kg skater at rest throws a 3.0 kg ball forward at 10 m/s. What is the skater\'s speed afterwards?',a:0.5,u:'m/s',x:'0 = 3.0(10) + 60v → v = −0.50 m/s: 0.50 m/s backward.'},
+ {h:'Q8 · Sticking',q:'A 3.0 kg cart at 4.0 m/s hits a 1.0 kg cart at rest; they stick. Find their common speed.',a:3,u:'m/s',x:'12 = 4.0v → v = 3.0 m/s.'},
+ {h:'Q9 · Head-on',q:'A 2.0 kg cart at +5.0 m/s and a 3.0 kg cart at −5.0 m/s collide head-on and stick. Find the final velocity (with sign).',a:-1,u:'m/s',x:'(10 − 15)/5.0 = −1.0 m/s: they move in the 3.0 kg cart\'s direction.'},
+ {h:'Q10 · Energy lost',q:'For the collision in Q8, how much kinetic energy was dissipated?',a:6,u:'J',x:'Before ½(3.0)(16) = 24 J; after ½(4.0)(9.0) = 18 J; lost 6.0 J.'},
+ {h:'Q11 · Elastic, equal masses',q:'A billiard ball hits an identical ball at rest head-on, elastically. What happens?',o:[['The first ball stops; the second moves off with the first ball\'s velocity',1,'Equal masses in an elastic head-on collision exchange velocities.'],['Both move forward at half the speed',0,'That conserves momentum but loses half the kinetic energy (it is the sticking result).'],['The first ball bounces back',0,'Only if it is lighter than the target.'],['Both stop',0,'Total momentum must stay non-zero.']]},
+ {h:'Q12 · Same impulse',q:'A bowling ball and a tennis ball collide. Which one has the larger change in velocity?',o:[['The tennis ball',1,'Equal and opposite impulses (Δp). Δv = Δp/m is bigger for the smaller mass.'],['The bowling ball',0,'Same |Δp|, larger mass → smaller |Δv|.'],['Equal changes',0,'Equal changes in momentum, not velocity.'],['It depends on which was moving',0,'The impulses are equal regardless.']]}
+];
+let pScore=0;$('#pList').innerHTML=PR.map((_,i)=>`<div class="qbox" id="pq${i}"></div>`).join('');
+PR.forEach((q,i)=>ask($('#pq'+i),q,'retry',ok=>{if(ok){pScore++;$('#pScore').textContent=pScore+' / 12'}}));
+
+/* ---------- challenges ---------- */
+function c1(){const pts=[[0,0],[0.02,20],[0.04,40],[0.07,20],[0.10,0]];plotPts($('#c1Svg'),{series:[{pts,col:C.coral,line:true,dots:true}],xmin:0,xmax:0.12,ymin:0,ymax:45,ylab:'F (N)',xlab:'t (s)'})}
+ask($('#c1q'),{h:'Part (a)',q:'From the graph, what is the magnitude of the impulse delivered by the sensor? (The graph is made of straight segments.)',a:2.0,tol:.04,d:1,u:'N·s',hint:'The points lie on two straight lines: the graph is one triangle.',x:'The pulse is a triangle with base 0.10 s and height 40 N: area = ½ × 0.10 × 40 = 2.0 N·s. Check with the motion sensor: |Δp| = 0.50 × (1.8 − (−2.2)) = 0.50 × 4.0 = 2.0 kg·m/s ✓. Two independent measurements agree: evidence for the impulse–momentum theorem.'},'retry');
+ask($('#c1q2'),{h:'Part (b)',q:'What percentage of the cart\'s kinetic energy was dissipated in the bounce?',a:33,tol:.05,d:0,u:'%',hint:'K before with 2.2 m/s, K after with 1.8 m/s.',x:'K<sub>i</sub> = ½(0.50)(2.2²) = 1.21 J; K<sub>f</sub> = ½(0.50)(1.8²) = 0.81 J. Lost 0.40 J ≈ 33%.'},'retry');
+const bc=(vals,cols,labs)=>{const W=150,H=110,y0=80,u=10;return `<svg viewBox="0 0 ${W} ${H}" role="img">${vals.map((v,i)=>`<rect x="${10+i*46}" y="${v>=0?y0-v*u:y0}" width="30" height="${Math.abs(v)*u}" fill="${cols[i]}"/><text x="${25+i*46}" y="${y0+16}" fill="${cols[i]}" font-size="11" text-anchor="middle">${labs[i]}</text>`).join('')}<line x1="4" x2="${W-4}" y1="${y0}" y2="${y0}" stroke="${C.mute}"/></svg>`};
+ask($('#c2q'),{h:'Choose the after chart',keep:true,q:'Cart A (2.0 kg, +3.0 m/s) hits cart B (1.0 kg, at rest) and they stick. The "before" momentum bar chart is: p<sub>A</sub> = 6, p<sub>B</sub> = 0, total = 6 (kg·m/s). Which is the correct "after" chart?',
+ fig:`<svg viewBox="0 0 640 130" role="img" aria-label="Four candidate after charts labelled A to D">${[[4,2,6],[3,3,6],[6,3,9],[2,1,3]].map((v,i)=>`<g transform="translate(${i*160},0)"><text x="6" y="14" fill="${C.ink}" font-size="13">${'ABCD'[i]}</text>${bc(v,[MC.c1,MC.c2,MC.tot],['p_A','p_B','total']).replace('<svg viewBox="0 0 150 110" role="img">','<g transform="translate(0,16)">').replace('</svg>','</g>')}</g>`).join('')}</svg>`,
+ o:[['A: p_A 4, p_B 2, total 6',1,'Stuck together → same velocity, 2.0 m/s. p<sub>A</sub> = 2.0 × 2.0 = 4, p<sub>B</sub> = 1.0 × 2.0 = 2: momentum shared in proportion to mass, total 6.'],['B: p_A 3, p_B 3, total 6',0,'Total is right, but equal momenta would mean B moves twice as fast as A: they are not stuck.'],['C: p_A 6, p_B 3, total 9',0,'Momentum cannot increase without an external impulse.'],['D: p_A 2, p_B 1, total 3',0,'Half the momentum has gone missing: only kinetic energy may be lost.']]},'retry');
+
+/* ---------- mastery ---------- */
+const CATS={p:['Momentum','#s1'],imp:['Impulse','#s2'],ft:['F–t and p–t graphs','#s2'],sys:['Systems & conservation','#s4'],coll:['Collision calculations','#s5'],ke:['Elastic vs inelastic','#s6'],twod:['2D & explosions','#s7']};
+const MQ=[
+ {c:'p',q:'Which has the greatest momentum?',o:[['A 1000 kg car at 0.5 m/s',1,'500 kg·m/s.'],['A 70 kg runner at 5 m/s',0,'350 kg·m/s.'],['A 0.01 kg bullet at 500 m/s',0,'5 kg·m/s.'],['A 0.4 kg ball at 30 m/s',0,'12 kg·m/s.']]},
+ {c:'imp',q:'A 0.060 kg tennis ball goes from rest to 50 m/s during a 0.0050 s contact with the racket. What is the average force?',a:600,u:'N',x:'F = Δp/Δt = 0.060 × 50/0.0050 = 600 N.'},
+ {c:'ft',q:'On a graph of an object\'s momentum versus time, what does the slope represent?',o:[['The net force on the object',1,'F<sub>net</sub> = Δp/Δt.'],['The impulse',0,'Impulse is a change in p, read off the vertical axis, or the area under F–t.'],['The velocity',0,'That is the slope of x–t.'],['The kinetic energy',0,'K is not a slope here.']]},
+ {c:'ft',q:'A 2.0 kg cart at rest feels a constant 20 N force for 0.30 s, then nothing. What is its final speed?',a:3,u:'m/s',x:'Impulse = 20 × 0.30 = 6.0 N·s = Δp → v = 6.0/2.0 = 3.0 m/s.'},
+ {c:'sys',q:'Why is the momentum of a falling ball (system = ball only) not conserved?',o:[['Earth exerts a net external force on it',1,'Gravity is external to that system, so it delivers impulse.'],['Its kinetic energy increases',0,'Energy and momentum are separate. The reason is the external force.'],['Momentum is never conserved when things fall',0,'Ball + Earth together conserve momentum.'],['Air resistance',0,'Even without air, gravity is external.']]},
+ {c:'sys',q:'An astronaut floating at rest throws a wrench forward. What happens to the astronaut?',o:[['She moves backward',1,'Total momentum stays zero: wrench forward, astronaut backward.'],['She stays at rest',0,'The wrench pushes back on her hand (third law).'],['She moves forward with the wrench',0,'That would make the total non-zero.'],['She spins but does not move',0,'Her centre of mass must move to balance the wrench.']]},
+ {c:'coll',q:'A 1000 kg car at 20 m/s hits a 3000 kg truck at rest. They lock together. What is their speed just after?',a:5,u:'m/s',x:'20 000 = 4000v → v = 5.0 m/s.'},
+ {c:'coll',q:'A 0.20 kg cart at 3.0 m/s hits a 0.40 kg cart at rest. Afterwards the 0.20 kg cart moves at −1.0 m/s. What is the velocity of the 0.40 kg cart?',a:2,u:'m/s',x:'0.60 = 0.20(−1.0) + 0.40v → v = 0.80/0.40 = 2.0 m/s.'},
+ {c:'ke',q:'Is the collision in the previous question elastic?',o:[['Yes: K before = K after = 0.90 J',1,'Before: ½(0.20)(9.0) = 0.90 J. After: ½(0.20)(1.0) + ½(0.40)(4.0) = 0.10 + 0.80 = 0.90 J.'],['No, because the first cart bounced back',0,'Bouncing back does not mean energy is lost. Compute the totals.'],['No, because the carts have different masses',0,'Masses do not decide it; kinetic energy totals do.'],['It cannot be decided without the collision time',0,'Only before/after speeds are needed.']]},
+ {c:'ke',q:'In an inelastic collision between two cars, where does the "missing" kinetic energy go?',o:[['Into deformation of the cars, thermal energy and sound',1,'Nonconservative forces during the crash transform it.'],['Into momentum',0,'Momentum is a different quantity and is conserved separately.'],['It is destroyed',0,'Energy is never destroyed.'],['Into gravitational potential energy',0,'Heights do not change.']]},
+ {c:'ke',q:'For the car–truck collision (1000 kg at 20 m/s into 3000 kg at rest, stuck), how much kinetic energy is dissipated? (in kJ)',a:150,u:'kJ',x:'Before: ½(1000)(400) = 200 kJ. After: ½(4000)(25) = 50 kJ. Lost: 150 kJ (75%).'},
+ {c:'twod',q:'A firework at rest explodes into exactly two pieces. Which must be true?',o:[['The pieces fly off in exactly opposite directions',1,'Total momentum is zero, so the two momentum vectors must be equal and opposite.'],['The pieces have equal speeds',0,'Only if their masses are equal.'],['The pieces have equal kinetic energies',0,'Equal momenta; the lighter piece has more K.'],['They can fly off at any angle',0,'Two vectors that sum to zero must be opposite.']]}
+];
+let mRes=[];
+function mastery(){mRes=new Array(MQ.length).fill(null);$('#mReport').hidden=true;$('#mList').innerHTML=MQ.map((q,i)=>`<div class="qbox" id="mq${i}"></div>`).join('');
+  MQ.forEach((q,i)=>ask($('#mq'+i),Object.assign({h:`Question ${i+1} of ${MQ.length} · ${CATS[q.c][0]}`},q),'once',ok=>{mRes[i]=ok;if(mRes.every(r=>r!==null))report()}))}
+function report(){const tot=mRes.filter(Boolean).length,pct=tot/MQ.length,per={};MQ.forEach((q,i)=>{per[q.c]=per[q.c]||[0,0];per[q.c][1]++;if(mRes[i])per[q.c][0]++});
+  const weak=Object.keys(per).filter(k=>per[k][0]/per[k][1]<0.5),soft=Object.keys(per).filter(k=>per[k][0]<per[k][1]&&!weak.includes(k));
+  $('#mScore').textContent=`${tot} / ${MQ.length}`;$('#mVerdict').innerHTML=pct>=0.8&&weak.length<=1?'<span class="ok">Ready for Unit 5.</span>':pct>=0.6?'<span class="vx">Almost ready: review the areas below first.</span>':'<span class="bad">Spend more time on Unit 4 before moving on.</span>';
+  $('#mCats').innerHTML=Object.keys(per).map(k=>{const [a,b]=per[k],p=a/b;return `<div class="cat"><span>${CATS[k][0]}</span><div class="bar"><i style="width:${p*100}%;background:${p<.5?C.coral:p<1?C.sky:C.teal}"></i></div><span class="num">${a}/${b}</span></div>`}).join('');
+  const rv=[...weak,...soft];$('#mRevisit').innerHTML=rv.length?`<h4>Revisit before moving on</h4><ul class="clean">${rv.map(k=>`<li><a href="${CATS[k][1]}">${CATS[k][0]}</a>${weak.includes(k)?' (priority)':''}</li>`).join('')}</ul>`:'<p class="small">Every area correct. Before Unit 5, explain the ballistic pendulum out loud: which law for which stage, and why.</p>';
+  $('#mReport').hidden=false;store.set('k4mastery',{tot,n:MQ.length})}
+$('#mRetake').addEventListener('click',()=>{mastery();$('#mastery').scrollIntoView()});
+['r1','r2','r3'].forEach(id=>{const t=$('#'+id);t.value=store.get('k4'+id,'');t.addEventListener('input',()=>store.set('k4'+id,t.value))});
+
+/* ---------- nav, init ---------- */
+const secs=$$('#nav a').map(a=>$(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.parentElement.scrollLeft=a.offsetLeft-60})}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+window.addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+function redrawAll(){pDraw();egDraw();bDraw();fbDraw();exDraw();clDraw();ieDraw();d2Draw();c1()}
+const ro=new ResizeObserver(()=>redrawAll());['#pSvg','#egF','#bSvg','#exSvg','#clSvg','#ieBars','#d2Svg','#c1Svg'].forEach(s=>ro.observe($(s)));
+const pp=store.get('k4poll',null);if(pp){const b=$(`#hookPoll [data-p="${pp}"]`);if(b)b.classList.add('on')}
+mastery();refresh();
+}
+</script>
+</body>
+</html>
